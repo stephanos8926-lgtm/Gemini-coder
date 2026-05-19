@@ -16,25 +16,26 @@ function CollapsibleToolOutput({ tool }: { tool: any }) {
     const isError = tool.error || (typeof tool.response === 'object' && tool.response !== null && ('error' in tool.response || ('stderr' in tool.response && tool.response.stderr)));
     const isSuccess = !isError && tool.response !== undefined;
     
-    if (isError) return { icon: '✗', color: 'text-red-500', text: 'Error' };
-    if (isSuccess) return { icon: '✓', color: 'text-green-500', text: 'Success' };
-    return { icon: '⋯', color: 'text-yellow-500', text: 'Running...' };
+    if (isError) return { icon: '✗', color: 'text-accent-security', text: 'Error' };
+    if (isSuccess) return { icon: '✓', color: 'text-accent-ops', text: 'Success' };
+    return { icon: '⋯', color: 'text-accent-intel', text: 'Running...' };
   };
   
   const status = getStatusDisplay();
   
   return (
-    <div className="my-3 border border-[#3c3c3c] bg-[#1e1e1e] rounded-lg overflow-hidden">
+    <div className="my-3 border border-border-subtle bg-surface-base rounded-lg overflow-hidden">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-3 py-2 bg-[#252526] flex items-center justify-between hover:bg-[#2d2d2d] transition-colors text-left"
+        className="w-full px-3 py-2 bg-surface-card flex items-center justify-between hover:bg-surface-accent transition-colors text-left focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
+        aria-label={isOpen ? `Hide details for ${tool.name}` : `Show details for ${tool.name}`}
       >
         <div className="flex items-center gap-2 flex-1 min-w-0">
           <motion.div animate={{ rotate: isOpen ? 90 : 0 }} transition={{ duration: 0.2 }}>
-            <ChevronRight className="w-4 h-4 text-[#858585] flex-shrink-0" />
+            <ChevronRight className="w-4 h-4 text-text-subtle flex-shrink-0" />
           </motion.div>
-          <Activity className="w-3.5 h-3.5 text-[#007acc] flex-shrink-0" />
-          <span className="font-mono text-xs text-[#cccccc] truncate">{tool.name || 'Tool Call'}</span>
+          <Activity className="w-3.5 h-3.5 text-accent-intel flex-shrink-0" />
+          <span className="font-mono text-xs text-text-primary truncate">{tool.name || 'Tool Call'}</span>
           <span className={`text-[10px] uppercase font-bold tracking-widest ${status.color} flex-shrink-0 ml-2`}>
             {status.icon} {" "}{status.text}
           </span>
@@ -47,21 +48,21 @@ function CollapsibleToolOutput({ tool }: { tool: any }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden bg-[#1a1a1a]"
+            className="overflow-hidden bg-surface-base"
           >
-            <div className="p-3 border-t border-[#3c3c3c] space-y-3">
+            <div className="p-3 border-t border-border-subtle space-y-3">
               {tool.args && (
                 <div>
-                  <div className="text-[10px] text-[#858585] font-bold uppercase tracking-widest mb-1.5">Input Arguments</div>
-                  <pre className="text-[11px] text-[#3794ff] font-mono break-all whitespace-pre-wrap bg-[#0d0d0d] p-2 rounded border border-[#2d2d2d]">
+                  <div className="text-[10px] text-text-subtle font-bold uppercase tracking-widest mb-1.5">Input Arguments</div>
+                  <pre className="text-[11px] text-accent-intel font-mono break-all whitespace-pre-wrap bg-black/20 p-2 rounded border border-border-subtle">
                     {JSON.stringify(tool.args, null, 2)}
                   </pre>
                 </div>
               )}
               {tool.response && (
                 <div>
-                  <div className="text-[10px] text-[#858585] font-bold uppercase tracking-widest mb-1.5">Output Response</div>
-                  <pre className={`text-[11px] font-mono break-all whitespace-pre-wrap bg-[#0d0d0d] p-2 rounded border border-[#2d2d2d] ${status.text === 'Error' ? 'text-red-400' : 'text-[#cccccc]'}`}>
+                  <div className="text-[10px] text-text-subtle font-bold uppercase tracking-widest mb-1.5">Output Response</div>
+                  <pre className={`text-[11px] font-mono break-all whitespace-pre-wrap bg-black/20 p-2 rounded border border-border-subtle ${status.text === 'Error' ? 'text-accent-security' : 'text-text-primary'}`}>
                     {typeof tool.response === 'string' ? tool.response : JSON.stringify(tool.response, null, 2)}
                   </pre>
                 </div>
@@ -150,7 +151,7 @@ export function MobileIDE({
   };
 
   return (
-    <div className="flex flex-col h-full w-full overflow-hidden bg-[#1e1e1e] relative">
+    <div className="flex flex-col h-full w-full overflow-hidden bg-surface-base relative">
       
       {/* HEADER IS DELEGATED TO APP.TSX or we use our own? Guide says MobileIDE has its own. 
           But wait, App.tsx already has a global header.
@@ -171,19 +172,19 @@ export function MobileIDE({
              return (
                <div key={msg.id} className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} mb-6`}>
                  <div className="flex items-center gap-2 mb-1.5 px-1">
-                   <span className="text-[10px] text-[#858585] font-bold uppercase tracking-widest">
+                   <span className="text-[10px] text-text-subtle font-bold uppercase tracking-widest">
                      {isUser ? (settings.userName || 'You') : 'RapidForge AI'}
                    </span>
                  </div>
                  
                  <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed relative group break-words max-w-[95%] sm:max-w-[85%] overflow-hidden shadow-sm ${
                     isUser 
-                      ? 'bg-[#007acc] text-white border border-[#007acc]/50 rounded-tr-none' 
-                      : 'bg-[#252526] text-[#cccccc] border border-[#3c3c3c] rounded-tl-none'
+                      ? 'bg-accent-intel text-white border border-accent-intel/50 rounded-tr-none'
+                      : 'bg-surface-card text-text-primary border border-border-subtle rounded-tl-none'
                   }`}>
                     {mainContent && (
                       <div 
-                        className="markdown-body prose prose-invert prose-sm max-w-none overflow-x-auto break-words prose-a:text-[#3794ff]"
+                        className="markdown-body prose prose-invert prose-sm max-w-none overflow-x-auto break-words prose-a:text-accent-intel"
                         dangerouslySetInnerHTML={renderMarkdown(mainContent)}
                       />
                     )}
@@ -210,7 +211,7 @@ export function MobileIDE({
       </div>
 
       {/* INPUT AREA - FIXED BOTTOM */}
-      <div className="absolute top-auto bottom-0 left-0 right-0 bg-[#252526] border-t border-[#3c3c3c] shadow-2xl z-40">
+      <div className="absolute top-auto bottom-0 left-0 right-0 bg-surface-card border-t border-border-subtle shadow-2xl z-40">
         <div className="p-3 space-y-2 max-w-3xl mx-auto">
           <textarea
             ref={textareaRef}
@@ -224,13 +225,14 @@ export function MobileIDE({
             }}
             placeholder="Describe what to build..."
             rows={1}
-            className="w-full resize-none rounded-xl border border-[#3c3c3c] bg-[#1e1e1e] text-[#cccccc] px-4 py-3 text-sm min-h-[44px] max-h-[120px] focus:outline-none focus:border-[#007acc] focus:ring-1 focus:ring-[#007acc] custom-scrollbar"
+            className="w-full resize-none rounded-xl border border-border-subtle bg-surface-base text-text-primary px-4 py-3 text-sm min-h-[44px] max-h-[120px] focus:outline-none focus:border-accent-intel focus:ring-1 focus:ring-accent-intel custom-scrollbar"
+            aria-label="Message Input"
           />
           
           <div className="flex items-center justify-between gap-2 px-1">
             <div className="flex gap-2">
-              <span className="text-[10px] text-[#858585] uppercase tracking-widest font-bold flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-[#007acc]" />
+              <span className="text-[10px] text-text-subtle uppercase tracking-widest font-bold flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-accent-intel" />
                 {settings.aiPersona === 'custom' ? 'Custom' : settings.aiPersona}
               </span>
             </div>
@@ -238,7 +240,8 @@ export function MobileIDE({
             <button 
               onClick={handleSend}
               disabled={!input.trim() || isStreaming}
-              className="px-5 py-2 bg-[#007acc] hover:bg-[#005f9e] text-white rounded-lg font-bold text-[11px] uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] flex items-center justify-center gap-2 shadow-lg shadow-[#007acc]/20 transition-colors"
+              className="px-5 py-2 bg-accent-intel hover:bg-accent-intel/90 text-white rounded-lg font-bold text-[11px] uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] flex items-center justify-center gap-2 shadow-lg shadow-accent-intel/20 transition-colors focus-visible:ring-1 focus-visible:ring-white/50 outline-none"
+              aria-label="Send Message"
             >
               {isStreaming ? <Loader2 className="w-4 h-4 animate-spin" /> : (
                 <>
@@ -258,12 +261,13 @@ export function MobileIDE({
             onClick={() => setShowSidebar(false)} 
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] transition-opacity"
           />
-          <aside className="fixed top-0 left-0 bottom-0 w-[85vw] max-w-sm bg-[#1e1e1e] border-r border-[#3c3c3c] text-white z-[110] shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-left">
-            <div className="p-4 border-b border-[#3c3c3c] flex items-center justify-between bg-[#252526]">
-              <h2 className="text-[11px] font-bold uppercase tracking-widest text-[#cccccc]">Files</h2>
+          <aside className="fixed top-0 left-0 bottom-0 w-[85vw] max-w-sm bg-surface-base border-r border-border-subtle text-text-primary z-[110] shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-left">
+            <div className="p-4 border-b border-border-subtle flex items-center justify-between bg-surface-card">
+              <h2 className="text-[11px] font-bold uppercase tracking-widest text-text-subtle">Files</h2>
               <button 
                 onClick={() => setShowSidebar(false)}
-                className="p-2 hover:bg-[#3c3c3c] rounded-lg transition-colors"
+                className="p-2 hover:bg-surface-accent rounded-lg transition-colors focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
+                aria-label="Close sidebar"
               >
                 ✕
               </button>
@@ -283,14 +287,15 @@ export function MobileIDE({
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 transition-opacity"
           />
           <div 
-            className="fixed bottom-0 left-0 right-0 h-[85vh] bg-[#1e1e1e] rounded-t-2xl shadow-2xl z-50 flex flex-col overflow-hidden animate-in slide-in-from-bottom"
+            className="fixed bottom-0 left-0 right-0 h-[85vh] bg-surface-base rounded-t-2xl shadow-2xl z-50 flex flex-col overflow-hidden animate-in slide-in-from-bottom"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-12 border-b border-[#3c3c3c] px-4 flex items-center justify-between bg-[#252526] shrink-0">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#cccccc]">Preview</h3>
+            <div className="h-12 border-b border-border-subtle px-4 flex items-center justify-between bg-surface-card shrink-0">
+              <h3 className="text-[11px] font-bold uppercase tracking-widest text-text-subtle">Preview</h3>
               <button 
                 onClick={() => setShowPreview(false)}
-                className="p-2 hover:bg-[#3c3c3c] rounded-lg transition-colors"
+                className="p-2 hover:bg-surface-accent rounded-lg transition-colors focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
+                aria-label="Close preview"
               >
                 ✕
               </button>
@@ -304,11 +309,12 @@ export function MobileIDE({
 
       {/* EDITOR OVERLAY */}
       {mobileView === 'editor' && (
-        <div className="absolute inset-0 bg-[#1e1e1e] z-40 flex flex-col animate-in fade-in slide-in-from-bottom-8">
-          <div className="h-12 border-b border-[#3c3c3c] px-2 flex items-center justify-between bg-[#252526] shrink-0">
+        <div className="absolute inset-0 bg-surface-base z-40 flex flex-col animate-in fade-in slide-in-from-bottom-8">
+          <div className="h-12 border-b border-border-subtle px-2 flex items-center justify-between bg-surface-card shrink-0">
             <button 
               onClick={() => setMobileView('chat')}
-              className="flex items-center gap-1 px-3 py-1.5 hover:bg-[#3c3c3c] rounded-lg transition-colors text-xs font-bold text-[#cccccc] uppercase tracking-widest"
+              className="flex items-center gap-1 px-3 py-1.5 hover:bg-surface-accent rounded-lg transition-colors text-xs font-bold text-text-subtle uppercase tracking-widest focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
+              aria-label="Back to chat"
             >
               <ChevronRight className="w-4 h-4 rotate-180" />
               <span>Back to Chat</span>
