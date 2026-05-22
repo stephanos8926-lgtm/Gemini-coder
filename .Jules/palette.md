@@ -1,0 +1,3 @@
+## 2026-05-22 - Semantic Token Refactoring for UX Consistency
+**Learning:** Hardcoded hex values in a growing codebase lead to "color debt," making theme changes and accessibility audits difficult. Refactoring to semantic tokens (e.g., `surface-base`, `text-subtle`, `accent-intel`) immediately improves code readability and ensures that UI elements respond correctly to theme variations.
+**Action:** Always prefer semantic Tailwind variables over hex codes. When encountering hardcoded colors, trace them back to the brand palette and replace them with the closest semantic equivalent defined in the `@theme` block.
