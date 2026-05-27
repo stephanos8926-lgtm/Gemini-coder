@@ -159,16 +159,16 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-      <div className="bg-[#252526] border border-[#454545] rounded-xl shadow-2xl w-full max-w-2xl flex flex-col max-h-[80vh]">
-        <div className="flex justify-between items-center p-6 border-b border-[#3c3c3c]">
+      <div className="bg-surface-card border border-border-subtle rounded-xl shadow-2xl w-full max-w-2xl flex flex-col max-h-[80vh]">
+        <div className="flex justify-between items-center p-6 border-b border-border-subtle">
           <div className="flex flex-col">
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <GitBranch className="w-5 h-5 text-[#007acc]" />
+              <GitBranch className="w-5 h-5 text-accent-intel" />
               Source Control
             </h2>
             <div className="flex items-center gap-2 mt-1">
-              <span className="text-xs text-[#858585]">Status:</span>
-              <span className={`text-xs font-mono ${isUninitialized ? 'text-amber-400 bg-amber-400/10' : 'text-[#007acc] bg-[#007acc]/10'} px-2 py-0.5 rounded`}>
+              <span className="text-xs text-text-subtle">Status:</span>
+              <span className={`text-xs font-mono ${isUninitialized ? 'text-amber-400 bg-amber-400/10' : 'text-accent-intel bg-accent-intel/10'} px-2 py-0.5 rounded`}>
                 {isUninitialized ? 'Uninitialized' : `Branch: ${currentBranch}`}
               </span>
             </div>
@@ -176,12 +176,12 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
           <div className="flex items-center gap-2">
             <button 
               onClick={fetchStatus} 
-              className="p-2 text-[#858585] hover:text-white hover:bg-[#3c3c3c] rounded-md transition-colors"
+              className="p-2 text-text-subtle hover:text-white hover:bg-border-subtle rounded-md transition-colors"
               title="Refresh Status"
             >
               <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
             </button>
-            <button onClick={onClose} className="p-2 text-[#858585] hover:text-white hover:bg-[#3c3c3c] rounded-md transition-colors">
+            <button onClick={onClose} className="p-2 text-text-subtle hover:text-white hover:bg-border-subtle rounded-md transition-colors">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -196,7 +196,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-white">Initialize Repository</h4>
-                  <p className="text-xs text-[#858585] mt-1">This workspace is not yet a Git repository. Initialize it to start tracking changes.</p>
+                  <p className="text-xs text-text-subtle mt-1">This workspace is not yet a Git repository. Initialize it to start tracking changes.</p>
                 </div>
                 <button 
                   onClick={() => runGitCommand('init')}
@@ -211,19 +211,19 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
           {/* Status Section */}
           {!isUninitialized && (
             <div className="space-y-2">
-              <h3 className="text-xs font-bold text-[#858585] uppercase tracking-wider">Changes</h3>
+              <h3 className="text-xs font-bold text-text-subtle uppercase tracking-wider">Changes</h3>
             {status ? (
-              <div className="bg-[#1e1e1e] border border-[#3c3c3c] rounded-md overflow-hidden">
+              <div className="bg-surface-base border border-border-subtle rounded-md overflow-hidden">
                 {status.split('\n').filter(line => line.trim()).map((line, i) => {
                   const type = line.slice(0, 2);
                   const file = line.slice(3);
-                  let color = 'text-[#cccccc]';
+                  let color = 'text-text-primary';
                   if (type.includes('M')) color = 'text-blue-400';
                   if (type.includes('A') || type.includes('?')) color = 'text-green-400';
                   if (type.includes('D')) color = 'text-red-400';
                   
                   return (
-                    <div key={i} className="flex items-center justify-between px-3 py-2 border-b border-[#3c3c3c] last:border-0 hover:bg-[#2d2d2d]">
+                    <div key={i} className="flex items-center justify-between px-3 py-2 border-b border-border-subtle last:border-0 hover:bg-surface-accent">
                       <div className="flex items-center gap-3">
                         <span className={`text-[10px] font-bold w-4 ${color}`}>{type}</span>
                         <span className="text-sm font-mono truncate max-w-[300px]">{file}</span>
@@ -233,7 +233,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
                 })}
               </div>
             ) : (
-              <div className="text-sm text-[#858585] italic py-4 text-center bg-[#1e1e1e]/50 rounded-md border border-dashed border-[#3c3c3c]">
+              <div className="text-sm text-text-subtle italic py-4 text-center bg-surface-base/50 rounded-md border border-dashed border-border-subtle">
                 No changes detected
               </div>
             )}
@@ -243,11 +243,11 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
           {/* Commit Section */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-[#858585] uppercase tracking-wider">Commit</h3>
+              <h3 className="text-xs font-bold text-text-subtle uppercase tracking-wider">Commit</h3>
               <button 
                 onClick={handleAiSummarize}
                 disabled={isLoading}
-                className="text-[10px] text-[#007acc] hover:text-white flex items-center gap-1 transition-colors disabled:opacity-50"
+                className="text-[10px] text-accent-intel hover:text-white flex items-center gap-1 transition-colors disabled:opacity-50"
                 title="AI Summarize Changes"
               >
                 <Sparkles className="w-3 h-3" />
@@ -258,20 +258,20 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
               value={message} 
               onChange={e => setMessage(e.target.value)} 
               placeholder="Message (Enter to commit, Cmd+Enter to commit & push)"
-              className="w-full bg-[#1e1e1e] border border-[#3c3c3c] rounded-md p-3 text-sm text-white focus:outline-none focus:border-[#007acc] resize-none h-24"
+              className="w-full bg-surface-base border border-border-subtle rounded-md p-3 text-sm text-white focus:outline-none focus:border-accent-intel resize-none h-24"
             />
             <div className="flex gap-2">
               <button 
                 onClick={() => runGitCommand('add')} 
                 disabled={isLoading}
-                className="flex-1 bg-[#3c3c3c] hover:bg-[#4c4c4c] text-white py-2 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                className="flex-1 bg-border-subtle hover:bg-[#4c4c4c] text-white py-2 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
               >
                 <Plus className="w-4 h-4" /> Stage All
               </button>
               <button 
                 onClick={() => runGitCommand('commit')} 
                 disabled={isLoading || !message}
-                className="flex-1 bg-[#007acc] hover:bg-[#0062a3] text-white py-2 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                className="flex-1 bg-accent-intel hover:bg-accent-intel text-white py-2 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
               >
                 <Check className="w-4 h-4" /> Commit
               </button>
@@ -281,10 +281,10 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
           {/* Remote Section */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-[#858585] uppercase tracking-wider">Sync</h3>
+              <h3 className="text-xs font-bold text-text-subtle uppercase tracking-wider">Sync</h3>
               <button 
                 onClick={() => setIsConfiguringRemote(!isConfiguringRemote)}
-                className="text-[10px] text-[#007acc] hover:underline"
+                className="text-[10px] text-accent-intel hover:underline"
               >
                 {remoteUrl ? 'Change Remote' : 'Configure Remote'}
               </button>
@@ -296,14 +296,14 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
                   value={remoteUrl}
                   onChange={e => setRemoteUrl(e.target.value)}
                   placeholder="https://github.com/user/repo.git"
-                  className="flex-1 bg-[#1e1e1e] border border-[#3c3c3c] rounded-md px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#007acc]"
+                  className="flex-1 bg-surface-base border border-border-subtle rounded-md px-3 py-1.5 text-xs text-white focus:outline-none focus:border-accent-intel"
                 />
                 <button 
                   onClick={async () => {
                     await runGitCommand('remote-set');
                     setIsConfiguringRemote(false);
                   }}
-                  className="bg-[#007acc] text-white px-3 py-1.5 rounded-md text-xs font-medium"
+                  className="bg-accent-intel text-white px-3 py-1.5 rounded-md text-xs font-medium"
                 >
                   Save
                 </button>
@@ -311,7 +311,7 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
             )}
 
             {remoteUrl && !isConfiguringRemote && (
-              <div className="text-[10px] text-[#858585] font-mono truncate bg-[#1e1e1e] p-2 rounded border border-[#3c3c3c]">
+              <div className="text-[10px] text-text-subtle font-mono truncate bg-surface-base p-2 rounded border border-border-subtle">
                 {remoteUrl}
               </div>
             )}
@@ -320,14 +320,14 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
               <button 
                 onClick={() => runGitCommand('pull')} 
                 disabled={isLoading}
-                className="flex-1 border border-[#3c3c3c] hover:bg-[#3c3c3c] text-white py-2 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                className="flex-1 border border-border-subtle hover:bg-border-subtle text-white py-2 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
               >
                 <ArrowDown className="w-4 h-4" /> Pull
               </button>
               <button 
                 onClick={() => runGitCommand('push')} 
                 disabled={isLoading}
-                className="flex-1 border border-[#3c3c3c] hover:bg-[#3c3c3c] text-white py-2 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                className="flex-1 border border-border-subtle hover:bg-border-subtle text-white py-2 rounded-md text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
               >
                 <ArrowUp className="w-4 h-4" /> Push
               </button>
@@ -345,35 +345,35 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
                   <div key={i} className="p-3 border-b border-red-500/20 last:border-0 space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-red-400">{issue.type?.toUpperCase() || 'ISSUE'}</span>
-                      <span className="text-[10px] text-[#858585] font-mono">{issue.file}:{issue.line}</span>
+                      <span className="text-[10px] text-text-subtle font-mono">{issue.file}:{issue.line}</span>
                     </div>
-                    <p className="text-xs text-[#cccccc]">{issue.message}</p>
-                    <pre className="text-[10px] bg-black/30 p-1.5 rounded text-[#858585] overflow-x-auto">
+                    <p className="text-xs text-text-primary">{issue.message}</p>
+                    <pre className="text-[10px] bg-black/30 p-1.5 rounded text-text-subtle overflow-x-auto">
                       {issue.snippet}
                     </pre>
                   </div>
                 ))}
               </div>
-              <p className="text-[10px] text-[#858585] italic">Fix these issues to proceed with the commit.</p>
+              <p className="text-[10px] text-text-subtle italic">Fix these issues to proceed with the commit.</p>
             </div>
           )}
 
           {/* Output Log */}
           {history.length > 0 && (
             <div className="space-y-2">
-              <h3 className="text-xs font-bold text-[#858585] uppercase tracking-wider">History</h3>
-              <div className="bg-[#1e1e1e] border border-[#3c3c3c] rounded-md overflow-hidden flex flex-col font-mono">
+              <h3 className="text-xs font-bold text-text-subtle uppercase tracking-wider">History</h3>
+              <div className="bg-surface-base border border-border-subtle rounded-md overflow-hidden flex flex-col font-mono">
                 {history.map((log, i) => {
                   const [hash, ...msgParts] = log.split(' ');
                   const msg = msgParts.join(' ');
                   return (
-                    <div key={hash} className="flex items-center gap-3 px-3 py-2 border-b border-[#3c3c3c] last:border-0 hover:bg-[#2d2d2d] group">
+                    <div key={hash} className="flex items-center gap-3 px-3 py-2 border-b border-border-subtle last:border-0 hover:bg-surface-accent group">
                       <div className="flex flex-col items-center">
-                        <div className="w-1.5 h-1.5 rounded-full bg-[#007acc]" />
-                        {i < history.length - 1 && <div className="w-0.5 h-full bg-[#3c3c3c] my-0.5" />}
+                        <div className="w-1.5 h-1.5 rounded-full bg-accent-intel" />
+                        {i < history.length - 1 && <div className="w-0.5 h-full bg-border-subtle my-0.5" />}
                       </div>
-                      <span className="text-[10px] text-[#007acc] font-bold w-12">{hash}</span>
-                      <span className="text-[11px] text-[#cccccc] truncate">{msg}</span>
+                      <span className="text-[10px] text-accent-intel font-bold w-12">{hash}</span>
+                      <span className="text-[11px] text-text-primary truncate">{msg}</span>
                     </div>
                   );
                 })}
@@ -383,8 +383,8 @@ export const GitPanel: React.FC<GitPanelProps> = ({ onClose, workspace }) => {
 
           {output && (
             <div className="space-y-2">
-              <h3 className="text-xs font-bold text-[#858585] uppercase tracking-wider">Output</h3>
-              <pre className="text-[10px] font-mono bg-black/50 text-green-400 p-3 rounded-md overflow-auto max-h-32 border border-[#3c3c3c]">
+              <h3 className="text-xs font-bold text-text-subtle uppercase tracking-wider">Output</h3>
+              <pre className="text-[10px] font-mono bg-black/50 text-green-400 p-3 rounded-md overflow-auto max-h-32 border border-border-subtle">
                 {output}
               </pre>
             </div>

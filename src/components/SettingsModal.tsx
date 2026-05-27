@@ -72,7 +72,7 @@ export function SettingsModal({ onClose, onSave, initialSettings }: SettingsModa
             <TabButton id="ai" icon={Sparkles} label="AI Agent" />
             <TabButton id="ui" icon={Layout} label="Interface" />
             <TabButton id="workspace" icon={Terminal} label="Workspace" />
-            <div className="border-t border-[#3c3c3c] my-2" />
+            <div className="border-t border-border-subtle my-2" />
             <TabButton id="admin" icon={Shield} label="Admin" />
           </div>
 
@@ -385,10 +385,10 @@ export function SettingsModal({ onClose, onSave, initialSettings }: SettingsModa
         </div>
 
         {/* Footer */}
-        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-[#2d2d2d] border-t border-[#3c3c3c] flex flex-col sm:flex-row gap-3 sm:justify-between sm:items-center">
+        <div className="px-4 sm:px-6 py-3 sm:py-4 bg-surface-accent border-t border-border-subtle flex flex-col sm:flex-row gap-3 sm:justify-between sm:items-center">
           <button
             onClick={handleReset}
-            className="flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#f48771] hover:bg-[#3c3c3c] rounded-md transition-colors order-2 sm:order-1"
+            className="flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-[#f48771] hover:bg-border-subtle rounded-md transition-colors order-2 sm:order-1"
           >
             <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             Reset to Defaults
@@ -396,13 +396,13 @@ export function SettingsModal({ onClose, onSave, initialSettings }: SettingsModa
           <div className="flex gap-2 sm:gap-3 order-1 sm:order-2">
             <button
               onClick={onClose}
-              className="flex-1 sm:flex-none px-4 py-2 text-xs sm:text-sm font-medium text-[#cccccc] hover:text-white hover:bg-[#3c3c3c] rounded-md transition-colors"
+              className="flex-1 sm:flex-none px-4 py-2 text-xs sm:text-sm font-medium text-text-primary hover:text-white hover:bg-border-subtle rounded-md transition-colors"
             >
               Cancel
             </button>
             <button
               onClick={handleSave}
-              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-[#007acc] hover:bg-[#005f9e] text-white rounded-md text-xs sm:text-sm font-medium transition-colors shadow-lg shadow-[#007acc]/20"
+              className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2 bg-accent-intel hover:bg-accent-intel text-white rounded-md text-xs sm:text-sm font-medium transition-colors shadow-lg shadow-accent-intel/20"
             >
               <Save className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               Save Changes

@@ -5,17 +5,17 @@ import { RW_APP_NAME, RW_APP_DESCRIPTION } from '../constants/app';
 export const LandingPage: React.FC<{ onSignInGoogle: () => void; onSignInGithub: () => void }> = ({ onSignInGoogle, onSignInGithub }) => {
   return (
     <div className="h-full bg-[#121212] flex flex-col items-center justify-center p-6 text-center">
-      <div className="mb-8 p-4 bg-[#007acc]/10 rounded-2xl border border-[#007acc]/20">
-        <Sparkles className="w-12 h-12 text-[#007acc]" />
+      <div className="mb-8 p-4 bg-accent-intel/10 rounded-2xl border border-accent-intel/20">
+        <Sparkles className="w-12 h-12 text-accent-intel" />
       </div>
       <h1 className="text-4xl font-bold text-white mb-4">Welcome to {RW_APP_NAME}</h1>
-      <p className="text-[#858585] max-w-md mb-8">
+      <p className="text-text-subtle max-w-md mb-8">
         {RW_APP_DESCRIPTION}
       </p>
       <div className="flex flex-col gap-4">
         <button
           onClick={onSignInGithub}
-          className="flex items-center gap-3 px-6 py-3 bg-white text-black hover:bg-[#e5e5e5] rounded-xl font-bold transition-all shadow-lg"
+          className="flex items-center gap-3 px-6 py-3 bg-white text-black hover:bg-text-primary rounded-xl font-bold transition-all shadow-lg"
         >
           <Github className="w-5 h-5" />
           Sign in with GitHub

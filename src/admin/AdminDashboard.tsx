@@ -20,11 +20,11 @@ export const AdminDashboard: React.FC = () => {
   if (!metrics) return <div>Loading...</div>;
 
   return (
-    <div className="min-h-screen bg-[#1e1e1e] text-white p-8">
+    <div className="min-h-screen bg-surface-base text-white p-8">
       <h1 className="text-2xl font-bold mb-4">Admin Dashboard</h1>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="bg-[#2d2d2d] p-4 rounded-lg">
+        <div className="bg-surface-accent p-4 rounded-lg">
           <h2 className="text-lg font-bold mb-2">GenAI Usage (Tokens)</h2>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={metrics.genAiUsage}>
@@ -38,7 +38,7 @@ export const AdminDashboard: React.FC = () => {
           </ResponsiveContainer>
         </div>
         
-        <div className="bg-[#2d2d2d] p-4 rounded-lg">
+        <div className="bg-surface-accent p-4 rounded-lg">
           <h2 className="text-lg font-bold mb-2">AI Insights & Recommendations</h2>
           <pre className="whitespace-pre-wrap text-sm">{insights}</pre>
         </div>

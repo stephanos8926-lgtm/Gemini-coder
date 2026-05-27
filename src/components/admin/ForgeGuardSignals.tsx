@@ -53,15 +53,15 @@ export const ForgeGuardSignals: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#2d2d2d] rounded-lg border border-[#3c3c3c] overflow-hidden flex flex-col h-[500px]">
-      <div className="px-4 py-3 border-b border-[#3c3c3c] flex items-center justify-between">
+    <div className="bg-surface-accent rounded-lg border border-border-subtle overflow-hidden flex flex-col h-[500px]">
+      <div className="px-4 py-3 border-b border-border-subtle flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Activity size={18} className="text-[#007acc]" />
-          <h2 className="text-sm font-bold tracking-tight text-[#cccccc] uppercase">
+          <Activity size={18} className="text-accent-intel" />
+          <h2 className="text-sm font-bold tracking-tight text-text-primary uppercase">
             Live ForgeGuard Signals
           </h2>
         </div>
-        <div className="flex items-center gap-2 text-[10px] text-[#858585]">
+        <div className="flex items-center gap-2 text-[10px] text-text-subtle">
           <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
           Real-time Telemetry
         </div>
@@ -69,7 +69,7 @@ export const ForgeGuardSignals: React.FC = () => {
 
       <div className="flex-1 overflow-y-auto p-2 space-y-2 font-mono text-xs">
         {loading && signals.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-[#858585]">
+          <div className="h-full flex items-center justify-center text-text-subtle">
             <Clock className="animate-spin mr-2" size={14} />
             Initializing telemetry stream...
           </div>
@@ -118,7 +118,7 @@ export const ForgeGuardSignals: React.FC = () => {
         )}
       </div>
       
-      <div className="px-4 py-2 border-t border-[#3c3c3c] bg-[#252526] flex justify-between items-center text-[10px] text-[#858585]">
+      <div className="px-4 py-2 border-t border-border-subtle bg-surface-card flex justify-between items-center text-[10px] text-text-subtle">
         <span>Persistence: SQLite (wal-mode)</span>
         <span>{signals.length} Active Signals</span>
       </div>

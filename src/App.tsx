@@ -111,7 +111,7 @@ export default function App() {
   if (!user) return <LandingPage onSignInGoogle={authHook.handleSignInGoogle} onSignInGithub={authHook.handleSignInGithub} />;
 
   return (
-    <div className="flex flex-col h-screen bg-[#1e1e1e] text-[#cccccc]">
+    <div className="flex flex-col h-screen bg-surface-base text-text-primary">
       <Toaster position="top-right" richColors closeButton theme="dark" />
       <TaskNotificationHandler />
       <Header 

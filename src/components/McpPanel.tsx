@@ -39,15 +39,15 @@ export const McpPanel: React.FC = () => {
   }, []);
 
   return (
-    <div className="h-full flex flex-col bg-[#1e1e1e] text-[#cccccc] overflow-hidden">
-      <div className="flex items-center justify-between px-4 py-3 border-b border-[#3c3c3c] shrink-0">
-        <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#d4d4d4]">
+    <div className="h-full flex flex-col bg-surface-base text-text-primary overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-border-subtle shrink-0">
+        <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-text-primary">
           <Server className="w-4 h-4" />
           <span>MCP Servers</span>
         </div>
         <button 
           onClick={fetchServers}
-          className="p-1 hover:bg-[#2d2d2d] rounded-md transition-colors text-[#858585] hover:text-[#d4d4d4]"
+          className="p-1 hover:bg-surface-accent rounded-md transition-colors text-text-subtle hover:text-text-primary"
           title="Refresh Servers"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -62,24 +62,24 @@ export const McpPanel: React.FC = () => {
         )}
 
         {!loading && servers.length === 0 && !error && (
-          <div className="text-center text-[#858585] text-sm py-8">
+          <div className="text-center text-text-subtle text-sm py-8">
             No MCP servers configured.
           </div>
         )}
 
         {servers.map((server) => (
-          <div key={server.name} className="bg-[#252526] border border-[#3c3c3c] rounded-lg overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#3c3c3c] flex items-center justify-between bg-[#2d2d2d]/50">
+          <div key={server.name} className="bg-surface-card border border-border-subtle rounded-lg overflow-hidden">
+            <div className="px-4 py-3 border-b border-border-subtle flex items-center justify-between bg-surface-accent/50">
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-[#d4d4d4]">{server.name}</span>
-                <span className="text-xs text-[#858585] font-mono bg-[#1e1e1e] px-2 py-0.5 rounded border border-[#3c3c3c]">
+                <span className="font-semibold text-text-primary">{server.name}</span>
+                <span className="text-xs text-text-subtle font-mono bg-surface-base px-2 py-0.5 rounded border border-border-subtle">
                   {server.command}
                 </span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1.5">
                   <div className={`w-2 h-2 rounded-full ${server.status === 'connected' ? 'bg-green-500' : 'bg-yellow-500'}`} />
-                  <span className="text-xs text-[#858585] capitalize">{server.status}</span>
+                  <span className="text-xs text-text-subtle capitalize">{server.status}</span>
                 </div>
                 {server.status === 'disconnected' && (
                   <button 
@@ -99,7 +99,7 @@ export const McpPanel: React.FC = () => {
                         console.error(e);
                       }
                     }}
-                    className="text-xs px-2 py-1 bg-[#007acc] hover:bg-[#0062a3] text-white rounded transition-colors"
+                    className="text-xs px-2 py-1 bg-accent-intel hover:bg-accent-intel text-white rounded transition-colors"
                   >
                     Connect
                   </button>
@@ -108,7 +108,7 @@ export const McpPanel: React.FC = () => {
             </div>
             
             <div className="p-4">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#858585] uppercase tracking-wider mb-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-text-subtle uppercase tracking-wider mb-3">
                 <Wrench className="w-3 h-3" />
                 <span>Available Tools ({server.tools.length})</span>
               </div>
@@ -116,14 +116,14 @@ export const McpPanel: React.FC = () => {
               {server.tools.length > 0 ? (
                 <div className="space-y-2">
                   {server.tools.map((tool, idx) => (
-                    <div key={idx} className="bg-[#1e1e1e] border border-[#3c3c3c] rounded p-2">
+                    <div key={idx} className="bg-surface-base border border-border-subtle rounded p-2">
                       <div className="text-sm text-[#3794ff] font-mono mb-1">{tool.name}</div>
-                      <div className="text-xs text-[#858585] leading-relaxed">{tool.description}</div>
+                      <div className="text-xs text-text-subtle leading-relaxed">{tool.description}</div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-xs text-[#858585] italic">
+                <div className="text-xs text-text-subtle italic">
                   {server.status === 'connected' ? 'No tools exposed by this server.' : 'Connect to server to view tools.'}
                 </div>
               )}

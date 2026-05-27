@@ -179,8 +179,8 @@ export default function AdminPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-full space-y-4">
-        <Loader2 className="w-8 h-8 animate-spin text-[#007acc]" />
-        <p className="text-sm text-[#858585]">Authenticating Admin...</p>
+        <Loader2 className="w-8 h-8 animate-spin text-accent-intel" />
+        <p className="text-sm text-text-subtle">Authenticating Admin...</p>
       </div>
     );
   }
@@ -193,24 +193,24 @@ export default function AdminPage() {
         </div>
         <div className="text-center space-y-2">
           <h1 className="text-xl font-bold text-white">Admin Access Required</h1>
-          <p className="text-sm text-[#858585]">Please enter the administrative secret key to access these management tools.</p>
+          <p className="text-sm text-text-subtle">Please enter the administrative secret key to access these management tools.</p>
         </div>
         <div className="w-full space-y-4">
           <div className="relative">
-            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#858585]" />
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
             <input
               type="password"
               value={secretKey}
               onChange={(e) => setSecretKey(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && checkAuthorization()}
               placeholder="Admin Secret Key"
-              className="w-full bg-[#252526] border border-[#3c3c3c] rounded-lg pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-[#007acc] transition-all"
+              className="w-full bg-surface-card border border-border-subtle rounded-lg pl-10 pr-4 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-accent-intel transition-all"
             />
           </div>
           <button
             onClick={checkAuthorization}
             disabled={loading}
-            className="w-full bg-[#007acc] hover:bg-[#005f9e] text-white font-medium py-2 rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-accent-intel hover:bg-accent-intel text-white font-medium py-2 rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -225,13 +225,13 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#1e1e1e]">
+    <div className="flex flex-col h-full bg-surface-base">
       {/* Admin Tabs */}
-      <div className="flex items-center gap-1 p-4 border-b border-[#3c3c3c] bg-[#252526]">
+      <div className="flex items-center gap-1 p-4 border-b border-border-subtle bg-surface-card">
         <button
           onClick={() => setActiveTab('users')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-            activeTab === 'users' ? 'bg-[#37373d] text-white' : 'text-[#858585] hover:text-[#cccccc] hover:bg-[#2d2d2d]'
+            activeTab === 'users' ? 'bg-surface-accent text-white' : 'text-text-subtle hover:text-text-primary hover:bg-surface-accent'
           }`}
         >
           <Users className="w-4 h-4" />
@@ -240,7 +240,7 @@ export default function AdminPage() {
         <button
           onClick={() => setActiveTab('mcp')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-            activeTab === 'mcp' ? 'bg-[#37373d] text-white' : 'text-[#858585] hover:text-[#cccccc] hover:bg-[#2d2d2d]'
+            activeTab === 'mcp' ? 'bg-surface-accent text-white' : 'text-text-subtle hover:text-text-primary hover:bg-surface-accent'
           }`}
         >
           <Settings className="w-4 h-4" />
@@ -249,7 +249,7 @@ export default function AdminPage() {
         <button
           onClick={() => setActiveTab('system')}
           className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-            activeTab === 'system' ? 'bg-[#37373d] text-white' : 'text-[#858585] hover:text-[#cccccc] hover:bg-[#2d2d2d]'
+            activeTab === 'system' ? 'bg-surface-accent text-white' : 'text-text-subtle hover:text-text-primary hover:bg-surface-accent'
           }`}
         >
           <Terminal className="w-4 h-4" />
@@ -262,12 +262,12 @@ export default function AdminPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between mb-2">
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#007acc]" />
+                <Users className="w-5 h-5 text-accent-intel" />
                 Registered Users ({users.length})
               </h2>
               <button 
                 onClick={fetchUsers}
-                className="p-2 hover:bg-[#3c3c3c] rounded-lg text-[#858585] transition-colors"
+                className="p-2 hover:bg-border-subtle rounded-lg text-text-subtle transition-colors"
               >
                 <RefreshCw className="w-4 h-4" />
               </button>
@@ -275,42 +275,42 @@ export default function AdminPage() {
             
             <div className="grid gap-3">
               {users.map((user) => (
-                <div key={user.uid} className="bg-[#252526] border border-[#3c3c3c] rounded-xl p-4 flex items-center justify-between group hover:border-[#454545] transition-all">
+                <div key={user.uid} className="bg-surface-card border border-border-subtle rounded-xl p-4 flex items-center justify-between group hover:border-border-subtle transition-all">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-[#007acc]/10 border border-[#007acc]/20 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-accent-intel/10 border border-accent-intel/20 flex items-center justify-center">
                       {user.photoURL ? (
                         <img src={user.photoURL} alt="" className="w-full h-full rounded-full object-cover" />
                       ) : (
-                        <Users className="w-5 h-5 text-[#007acc]" />
+                        <Users className="w-5 h-5 text-accent-intel" />
                       )}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-white">{user.displayName || 'Anonymous'}</span>
                         {user.role === 'admin' && (
-                          <span className="text-[10px] bg-[#007acc]/20 text-[#007acc] px-1.5 py-0.5 rounded font-bold uppercase tracking-tighter">Admin</span>
+                          <span className="text-[10px] bg-accent-intel/20 text-accent-intel px-1.5 py-0.5 rounded font-bold uppercase tracking-tighter">Admin</span>
                         )}
                       </div>
-                      <div className="text-xs text-[#858585] font-mono">{user.email}</div>
+                      <div className="text-xs text-text-subtle font-mono">{user.email}</div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-4">
                     <div className="flex flex-col items-end gap-1">
-                      <span className="text-[10px] text-[#858585] uppercase font-bold">Role</span>
+                      <span className="text-[10px] text-text-subtle uppercase font-bold">Role</span>
                       <button 
                         onClick={() => updateUserRole(user.uid, user.role === 'admin' ? 'user' : 'admin')}
                         className={`text-xs font-medium px-2 py-0.5 rounded transition-colors ${
                           user.role === 'admin' 
-                            ? 'bg-[#007acc]/20 text-[#007acc] hover:bg-[#007acc]/30' 
-                            : 'bg-[#3c3c3c] text-[#858585] hover:bg-[#454545] hover:text-[#cccccc]'
+                            ? 'bg-accent-intel/20 text-accent-intel hover:bg-accent-intel/30'
+                            : 'bg-border-subtle text-text-subtle hover:bg-border-subtle hover:text-text-primary'
                         }`}
                       >
                         {user.role === 'admin' ? 'Admin' : 'User'}
                       </button>
                     </div>
                     <div className="flex flex-col items-end gap-1">
-                      <span className="text-[10px] text-[#858585] uppercase font-bold">Sandbox</span>
+                      <span className="text-[10px] text-text-subtle uppercase font-bold">Sandbox</span>
                       <button 
                         onClick={() => updateUserSandbox(user.uid, !user.no_sandbox)}
                         className="transition-colors"
@@ -330,7 +330,7 @@ export default function AdminPage() {
                     </div>
                     <button 
                       onClick={() => deleteUser(user.uid)}
-                      className="p-2 text-[#858585] hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all opacity-0 group-hover:opacity-100"
+                      className="p-2 text-text-subtle hover:text-red-500 hover:bg-red-500/10 rounded-lg transition-all opacity-0 group-hover:opacity-100"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -344,21 +344,21 @@ export default function AdminPage() {
         {activeTab === 'mcp' && (
           <div className="space-y-4">
             <h2 className="text-lg font-bold text-white flex items-center gap-2 mb-4">
-              <Settings className="w-5 h-5 text-[#007acc]" />
+              <Settings className="w-5 h-5 text-accent-intel" />
               MCP Tool Management
             </h2>
             <div className="grid gap-3">
               {mcpTools.map((tool) => (
-                <div key={tool.name} className="flex items-center justify-between p-4 bg-[#252526] border border-[#3c3c3c] rounded-xl">
+                <div key={tool.name} className="flex items-center justify-between p-4 bg-surface-card border border-border-subtle rounded-xl">
                   <div className="flex-1">
                     <h3 className="text-sm font-bold text-white">{tool.name}</h3>
-                    <p className="text-xs text-[#858585] mt-1 line-clamp-1">{tool.description || 'No description provided'}</p>
+                    <p className="text-xs text-text-subtle mt-1 line-clamp-1">{tool.description || 'No description provided'}</p>
                   </div>
                   <button onClick={() => toggleMcpTool(tool.name, tool.enabled)} className="ml-4">
                     {tool.enabled ? (
                       <ToggleRight className="w-8 h-8 text-green-500" />
                     ) : (
-                      <ToggleLeft className="w-8 h-8 text-[#858585]" />
+                      <ToggleLeft className="w-8 h-8 text-text-subtle" />
                     )}
                   </button>
                 </div>
@@ -370,40 +370,40 @@ export default function AdminPage() {
         {activeTab === 'system' && (
           <div className="space-y-6">
             <h2 className="text-lg font-bold text-white flex items-center gap-2 mb-4">
-              <Terminal className="w-5 h-5 text-[#007acc]" />
+              <Terminal className="w-5 h-5 text-accent-intel" />
               System Operations
             </h2>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#252526] border border-[#3c3c3c] rounded-xl p-6 space-y-4">
+              <div className="bg-surface-card border border-border-subtle rounded-xl p-6 space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-[#007acc]/10 rounded-lg text-[#007acc]">
+                  <div className="p-2 bg-accent-intel/10 rounded-lg text-accent-intel">
                     <GitPullRequest className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white">Git Pull</h3>
-                    <p className="text-xs text-[#858585]">Update workspace from remote</p>
+                    <p className="text-xs text-text-subtle">Update workspace from remote</p>
                   </div>
                 </div>
                 <button 
                   onClick={handleGitPull}
-                  className="w-full bg-[#37373d] hover:bg-[#454545] text-white text-xs font-medium py-2 rounded-lg transition-colors"
+                  className="w-full bg-surface-accent hover:bg-border-subtle text-white text-xs font-medium py-2 rounded-lg transition-colors"
                 >
                   Execute Pull
                 </button>
               </div>
 
-              <div className="bg-[#252526] border border-[#3c3c3c] rounded-xl p-6 space-y-4 opacity-50 cursor-not-allowed">
+              <div className="bg-surface-card border border-border-subtle rounded-xl p-6 space-y-4 opacity-50 cursor-not-allowed">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 bg-[#007acc]/10 rounded-lg text-[#007acc]">
+                  <div className="p-2 bg-accent-intel/10 rounded-lg text-accent-intel">
                     <RefreshCw className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-white">Restart Server</h3>
-                    <p className="text-xs text-[#858585]">Trigger backend process restart</p>
+                    <p className="text-xs text-text-subtle">Trigger backend process restart</p>
                   </div>
                 </div>
-                <button disabled className="w-full bg-[#37373d] text-[#858585] text-xs font-medium py-2 rounded-lg">
+                <button disabled className="w-full bg-surface-accent text-text-subtle text-xs font-medium py-2 rounded-lg">
                   Coming Soon
                 </button>
               </div>

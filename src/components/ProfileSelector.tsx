@@ -43,16 +43,16 @@ export function ProfileSelector({ onSelect }: ProfileSelectorProps) {
       <motion.div 
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="bg-[#252526] border border-[#3c3c3c] rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden"
+        className="bg-surface-card border border-border-subtle rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden"
       >
-        <div className="p-8 border-b border-[#3c3c3c] bg-[#1e1e1e]/50">
+        <div className="p-8 border-b border-border-subtle bg-surface-base/50">
           <div className="flex items-center gap-4 mb-2">
-            <div className="p-3 bg-[#007acc]/10 rounded-xl">
-              <Sparkles className="w-8 h-8 text-[#007acc]" />
+            <div className="p-3 bg-accent-intel/10 rounded-xl">
+              <Sparkles className="w-8 h-8 text-accent-intel" />
             </div>
             <div>
               <h2 className="text-2xl font-bold text-white tracking-tight">Welcome to RapidForge</h2>
-              <p className="text-[#858585] text-sm">Select a profile to continue your workspace</p>
+              <p className="text-text-subtle text-sm">Select a profile to continue your workspace</p>
             </div>
           </div>
         </div>
@@ -74,9 +74,9 @@ export function ProfileSelector({ onSelect }: ProfileSelectorProps) {
                     tabIndex={0}
                     onClick={() => onSelect(profile)}
                     onKeyDown={(e) => e.key === 'Enter' && onSelect(profile)}
-                    className="group relative flex items-center gap-4 p-4 bg-[#1e1e1e] border border-[#3c3c3c] rounded-xl hover:border-[#007acc] hover:bg-[#2d2d2d] transition-all text-left overflow-hidden cursor-pointer"
+                    className="group relative flex items-center gap-4 p-4 bg-surface-base border border-border-subtle rounded-xl hover:border-accent-intel hover:bg-surface-accent transition-all text-left overflow-hidden cursor-pointer"
                   >
-                    <div className="w-12 h-12 rounded-lg bg-[#252526] border border-[#3c3c3c] flex items-center justify-center text-[#007acc] shrink-0 overflow-hidden">
+                    <div className="w-12 h-12 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center text-accent-intel shrink-0 overflow-hidden">
                       {profile.avatar ? (
                         <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover" />
                       ) : (
@@ -85,27 +85,27 @@ export function ProfileSelector({ onSelect }: ProfileSelectorProps) {
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="text-white font-bold truncate">{profile.name}</h3>
-                      <p className="text-[10px] text-[#858585] font-mono truncate opacity-60">
+                      <p className="text-[10px] text-text-subtle font-mono truncate opacity-60">
                         {profile.apiKey.substring(0, 8)}...{profile.apiKey.slice(-4)}
                       </p>
                     </div>
                     <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button 
                         onClick={(e) => handleDelete(e, profile.id)}
-                        className="p-1.5 text-[#858585] hover:text-red-500 rounded-md hover:bg-red-500/10"
+                        className="p-1.5 text-text-subtle hover:text-red-500 rounded-md hover:bg-red-500/10"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                     <div className="absolute bottom-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <LogIn className="w-4 h-4 text-[#007acc]" />
+                      <LogIn className="w-4 h-4 text-accent-intel" />
                     </div>
                   </div>
                 ))}
                 
                 <button
                   onClick={() => setIsCreating(true)}
-                  className="flex items-center justify-center gap-3 p-4 border-2 border-dashed border-[#3c3c3c] rounded-xl hover:border-[#007acc] hover:bg-[#007acc]/5 transition-all text-[#858585] hover:text-[#007acc]"
+                  className="flex items-center justify-center gap-3 p-4 border-2 border-dashed border-border-subtle rounded-xl hover:border-accent-intel hover:bg-accent-intel/5 transition-all text-text-subtle hover:text-accent-intel"
                 >
                   <Plus className="w-5 h-5" />
                   <span className="font-bold">New Profile</span>
@@ -122,7 +122,7 @@ export function ProfileSelector({ onSelect }: ProfileSelectorProps) {
               >
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#858585] uppercase tracking-widest">Profile Name</label>
+                    <label className="text-xs font-bold text-text-subtle uppercase tracking-widest">Profile Name</label>
                     <input
                       autoFocus
                       required
@@ -130,31 +130,31 @@ export function ProfileSelector({ onSelect }: ProfileSelectorProps) {
                       value={newName}
                       onChange={(e) => setNewName(e.target.value)}
                       placeholder="e.g. Personal, Work, Project X"
-                      className="w-full bg-[#1e1e1e] border border-[#3c3c3c] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#007acc] transition-colors"
+                      className="w-full bg-surface-base border border-border-subtle rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-intel transition-colors"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#858585] uppercase tracking-widest">Gemini API Key</label>
+                    <label className="text-xs font-bold text-text-subtle uppercase tracking-widest">Gemini API Key</label>
                     <div className="relative">
-                      <Key className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#858585]" />
+                      <Key className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
                       <input
                         required
                         type="password"
                         value={newKey}
                         onChange={(e) => setNewKey(e.target.value)}
                         placeholder="Enter your API key"
-                        className="w-full bg-[#1e1e1e] border border-[#3c3c3c] rounded-xl pl-11 pr-4 py-3 text-white focus:outline-none focus:border-[#007acc] transition-colors"
+                        className="w-full bg-surface-base border border-border-subtle rounded-xl pl-11 pr-4 py-3 text-white focus:outline-none focus:border-accent-intel transition-colors"
                       />
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <label className="text-xs font-bold text-[#858585] uppercase tracking-widest">Avatar URL (Optional)</label>
+                    <label className="text-xs font-bold text-text-subtle uppercase tracking-widest">Avatar URL (Optional)</label>
                     <input
                       type="url"
                       value={newAvatar}
                       onChange={(e) => setNewAvatar(e.target.value)}
                       placeholder="https://..."
-                      className="w-full bg-[#1e1e1e] border border-[#3c3c3c] rounded-xl px-4 py-3 text-white focus:outline-none focus:border-[#007acc] transition-colors"
+                      className="w-full bg-surface-base border border-border-subtle rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-intel transition-colors"
                     />
                   </div>
                 </div>
@@ -163,13 +163,13 @@ export function ProfileSelector({ onSelect }: ProfileSelectorProps) {
                   <button
                     type="button"
                     onClick={() => setIsCreating(false)}
-                    className="flex-1 px-6 py-3 bg-[#3c3c3c] text-white rounded-xl font-bold hover:bg-[#4d4d4d] transition-colors"
+                    className="flex-1 px-6 py-3 bg-border-subtle text-white rounded-xl font-bold hover:bg-surface-accent transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 px-6 py-3 bg-[#007acc] text-white rounded-xl font-bold hover:bg-[#0062a3] shadow-lg shadow-[#007acc]/20 transition-colors flex items-center justify-center gap-2"
+                    className="flex-1 px-6 py-3 bg-accent-intel text-white rounded-xl font-bold hover:bg-accent-intel shadow-lg shadow-accent-intel/20 transition-colors flex items-center justify-center gap-2"
                   >
                     <Check className="w-5 h-5" />
                     Create Profile
@@ -180,8 +180,8 @@ export function ProfileSelector({ onSelect }: ProfileSelectorProps) {
           </AnimatePresence>
         </div>
 
-        <div className="p-6 bg-[#1e1e1e] border-t border-[#3c3c3c] text-center">
-          <p className="text-[10px] text-[#858585] uppercase tracking-widest font-bold">
+        <div className="p-6 bg-surface-base border-t border-border-subtle text-center">
+          <p className="text-[10px] text-text-subtle uppercase tracking-widest font-bold">
             Profiles are stored locally in your browser
           </p>
         </div>

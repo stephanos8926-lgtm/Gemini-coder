@@ -41,10 +41,10 @@ export function ExecutionTerminal({ code, language, onClose }: ExecutionTerminal
   return (
     <div className="flex flex-col h-full bg-[#0c0c0c] text-forge-ops font-mono select-text">
       {/* Terminal Header */}
-      <div className="flex items-center justify-between px-4 py-2 bg-[#1a1a1a] border-b border-[#333]">
+      <div className="flex items-center justify-between px-4 py-2 bg-surface-base border-b border-[#333]">
         <div className="flex items-center gap-2">
-          <TerminalIcon className="w-4 h-4 text-[#858585]" />
-          <span className="text-[10px] font-bold uppercase tracking-widest text-[#858585]">
+          <TerminalIcon className="w-4 h-4 text-text-subtle" />
+          <span className="text-[10px] font-bold uppercase tracking-widest text-text-subtle">
             Execution Sandbox: {language}
           </span>
         </div>
@@ -59,13 +59,13 @@ export function ExecutionTerminal({ code, language, onClose }: ExecutionTerminal
           </button>
           <button 
             onClick={() => setOutput(null)}
-            className="p-1 hover:bg-[#333] rounded text-[#858585] transition-all"
+            className="p-1 hover:bg-[#333] rounded text-text-subtle transition-all"
             title="Clear Console"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
           {onClose && (
-            <button onClick={onClose} className="p-1 hover:bg-rose-500/20 text-[#858585] hover:text-rose-500 rounded transition-all">
+            <button onClick={onClose} className="p-1 hover:bg-rose-500/20 text-text-subtle hover:text-rose-500 rounded transition-all">
               <XCircle className="w-3.5 h-3.5" />
             </button>
           )}

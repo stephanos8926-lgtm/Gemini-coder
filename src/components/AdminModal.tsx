@@ -52,7 +52,7 @@ export const McpModal: React.FC<McpModalProps> = ({ onClose }) => {
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        className="bg-[#252526] border border-[#454545] sm:rounded-xl shadow-2xl w-full h-full sm:h-auto max-w-lg overflow-hidden flex flex-col max-h-full sm:max-h-[80vh]"
+        className="bg-surface-card border border-border-subtle sm:rounded-xl shadow-2xl w-full h-full sm:h-auto max-w-lg overflow-hidden flex flex-col max-h-full sm:max-h-[80vh]"
       >
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-border-subtle bg-surface-accent">
           <div className="flex items-center gap-2">

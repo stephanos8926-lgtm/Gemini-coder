@@ -25,7 +25,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   const { RW_workspaceName } = useWorkspaceStore();
 
   return (
-    <div className="h-full bg-[#252526] flex flex-col">
+    <div className="h-full bg-surface-card flex flex-col">
       <ErrorBoundary name="File Tree">
         <FileTree
           files={RW_fileStore}
