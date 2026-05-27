@@ -17,17 +17,17 @@ export function StaticLanguageNotice({ language }: StaticLanguageNoticeProps) {
         <AlertTriangle className="w-6 h-6 text-amber-500" />
       </div>
       
-      <h3 className="text-sm font-bold text-[#e5e5e5] uppercase tracking-widest mb-2">
+      <h3 className="text-sm font-bold text-text-primary uppercase tracking-widest mb-2">
         Static Development Mode
       </h3>
       
-      <p className="text-xs text-[#858585] leading-relaxed mb-6">
+      <p className="text-xs text-text-subtle leading-relaxed mb-6">
         <span className="text-amber-500 font-bold uppercase">{language}</span> code cannot be executed directly in the browser sandbox. 
         You can build and manage the codebase here, then download the source to compile locally.
       </p>
 
       <div className="grid grid-cols-2 gap-3 w-full">
-        <button className="flex items-center justify-center gap-2 px-4 py-2 bg-[#252526] hover:bg-[#2d2d2d] border border-[#3c3c3c] rounded-xl text-[10px] font-bold text-[#cccccc] uppercase tracking-wider transition-all">
+        <button className="flex items-center justify-center gap-2 px-4 py-2 bg-surface-card hover:bg-surface-accent border border-border-subtle rounded-xl text-[10px] font-bold text-text-primary uppercase tracking-wider transition-all">
           <Download className="w-3.5 h-3.5" />
           Export Source
         </button>
@@ -39,8 +39,8 @@ export function StaticLanguageNotice({ language }: StaticLanguageNoticeProps) {
 
       <div className="mt-6 pt-4 border-t border-amber-500/10 w-full flex items-center justify-center gap-4">
         <div className="flex items-center gap-1.5 opacity-50">
-          <Terminal className="w-3 h-3 text-[#cccccc]" />
-          <span className="text-[9px] font-mono text-[#858585]">gcc/rustc/go</span>
+          <Terminal className="w-3 h-3 text-text-primary" />
+          <span className="text-[9px] font-mono text-text-subtle">gcc/rustc/go</span>
         </div>
       </div>
     </motion.div>

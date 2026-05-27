@@ -57,14 +57,14 @@ export function BackgroundTaskPanel({ projectId = 'default' }: BackgroundTaskPan
 
   return (
     <div className="fixed bottom-24 right-6 w-80 z-50">
-      <div className="bg-[#252526] rounded-xl border border-[#3c3c3c] shadow-2xl overflow-hidden flex flex-col max-h-[600px]">
+      <div className="bg-surface-card rounded-xl border border-border-subtle shadow-2xl overflow-hidden flex flex-col max-h-[600px]">
         <div 
-          className="px-4 py-2 bg-[#2d2d2d] border-b border-[#3c3c3c] flex items-center justify-between cursor-pointer hover:bg-[#333] transition-colors"
+          className="px-4 py-2 bg-surface-accent border-b border-border-subtle flex items-center justify-between cursor-pointer hover:bg-[#333] transition-colors"
           onClick={() => setIsExpanded(!isExpanded)}
         >
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-forge-ops" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#e5e5e5]">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-text-primary">
               Forge Swarm ({filteredTasks.length})
             </span>
           </div>
@@ -72,7 +72,7 @@ export function BackgroundTaskPanel({ projectId = 'default' }: BackgroundTaskPan
              {activeTasks.length > filteredTasks.length && (
                <span className="text-[8px] text-forge-ops font-bold bg-forge-ops/10 px-1 rounded">Filtered</span>
              )}
-             {isExpanded ? <ChevronDown className="w-3.5 h-3.5 text-[#858585]" /> : <ChevronUp className="w-3.5 h-3.5 text-[#858585]" />}
+             {isExpanded ? <ChevronDown className="w-3.5 h-3.5 text-text-subtle" /> : <ChevronUp className="w-3.5 h-3.5 text-text-subtle" />}
           </div>
         </div>
 
@@ -85,15 +85,15 @@ export function BackgroundTaskPanel({ projectId = 'default' }: BackgroundTaskPan
               className="flex flex-col min-h-0"
             >
               {/* Controls */}
-              <div className="px-3 py-2 bg-[#1e1e1e] border-b border-[#333] flex items-center justify-between gap-2">
+              <div className="px-3 py-2 bg-surface-base border-b border-[#333] flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                  <Filter className="w-3 h-3 text-[#858585] shrink-0" />
+                  <Filter className="w-3 h-3 text-text-subtle shrink-0" />
                   {['all', 'running', 'queued', 'completed', 'failed'].map(f => (
                     <button
                       key={f}
                       onClick={(e) => { e.stopPropagation(); setFilter(f); }}
                       className={`text-[8px] px-1.5 py-0.5 rounded uppercase font-bold tracking-tighter transition-all ${
-                        filter === f ? 'bg-forge-ops text-white' : 'bg-[#2a2d2e] text-[#858585] hover:text-[#e5e5e5]'
+                        filter === f ? 'bg-forge-ops text-white' : 'bg-surface-accent text-text-subtle hover:text-text-primary'
                       }`}
                     >
                       {f}
@@ -101,11 +101,11 @@ export function BackgroundTaskPanel({ projectId = 'default' }: BackgroundTaskPan
                   ))}
                 </div>
                 <div className="flex items-center gap-1">
-                  <ArrowUpDown className="w-3 h-3 text-[#858585]" />
+                  <ArrowUpDown className="w-3 h-3 text-text-subtle" />
                   <select 
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as any)}
-                    className="bg-transparent text-[8px] font-bold text-[#858585] outline-none cursor-pointer focus:text-forge-ops uppercase tracking-tighter"
+                    className="bg-transparent text-[8px] font-bold text-text-subtle outline-none cursor-pointer focus:text-forge-ops uppercase tracking-tighter"
                   >
                     <option value="createdAt">Date</option>
                     <option value="status">Status</option>
@@ -183,7 +183,7 @@ function TaskItem({ task }: { task: TaskData }) {
   };
 
   return (
-    <div className={`bg-[#1e1e1e] rounded-lg border ${config.border} p-3 shadow-md transition-all hover:bg-[#252526]`}>
+    <div className={`bg-surface-base rounded-lg border ${config.border} p-3 shadow-md transition-all hover:bg-surface-card`}>
       <div className="flex items-start justify-between mb-2">
         <div className="flex items-start gap-2 min-w-0 flex-1">
           <div className={`p-1.5 ${config.bg} rounded-md shrink-0`}>
@@ -194,7 +194,7 @@ function TaskItem({ task }: { task: TaskData }) {
               className="flex items-center gap-1 cursor-pointer group"
               onClick={() => setShowFullPrompt(!showFullPrompt)}
             >
-              <span className={`text-[10px] font-bold text-[#e5e5e5] truncate uppercase tracking-tighter ${showFullPrompt ? 'whitespace-normal line-clamp-none' : 'line-clamp-1'}`}>
+              <span className={`text-[10px] font-bold text-text-primary truncate uppercase tracking-tighter ${showFullPrompt ? 'whitespace-normal line-clamp-none' : 'line-clamp-1'}`}>
                 {task.prompt}
               </span>
               <Info className="w-2.5 h-2.5 text-[#666] group-hover:text-forge-ops shrink-0" />
@@ -219,7 +219,7 @@ function TaskItem({ task }: { task: TaskData }) {
       </div>
 
       <div className="space-y-1.5 mt-3">
-        <div className="flex items-center justify-between text-[9px] font-mono text-[#858585]">
+        <div className="flex items-center justify-between text-[9px] font-mono text-text-subtle">
           <span className="truncate max-w-[70%]">{task.currentStep || 'Initializing...'}</span>
           <span className="font-bold text-forge-ops">{Math.round(task.progress * 100)}%</span>
         </div>
@@ -233,10 +233,10 @@ function TaskItem({ task }: { task: TaskData }) {
         </div>
       </div>
 
-      <div className="mt-3 flex items-center gap-2 pt-2 border-t border-[#2a2d2e]">
+      <div className="mt-3 flex items-center gap-2 pt-2 border-t border-surface-accent">
         <button 
           onClick={() => setShowLogs(!showLogs)}
-          className={`flex items-center gap-1 text-[8px] font-bold transition-colors ${showLogs ? 'text-forge-ops' : 'text-[#858585] hover:text-[#e5e5e5]'}`}
+          className={`flex items-center gap-1 text-[8px] font-bold transition-colors ${showLogs ? 'text-forge-ops' : 'text-text-subtle hover:text-text-primary'}`}
         >
           <Terminal className="w-2.5 h-2.5" />
           {showLogs ? 'Hide Logs' : 'View Logs'}
@@ -253,15 +253,15 @@ function TaskItem({ task }: { task: TaskData }) {
         <div className="flex items-center gap-1">
           {task.status === 'running' ? (
             <button onClick={() => pauseTask(task.id)} className="p-1 hover:bg-[#333] rounded transition-colors group">
-              <Pause className="w-3 h-3 text-[#858585] group-hover:text-yellow-500" />
+              <Pause className="w-3 h-3 text-text-subtle group-hover:text-yellow-500" />
             </button>
           ) : (task.status === 'failed' || task.status === 'paused') ? (
              <button onClick={() => resumeTask(task.id)} className="p-1 hover:bg-[#333] rounded transition-colors group">
-              <Play className="w-3 h-3 text-[#858585] group-hover:text-green-500" />
+              <Play className="w-3 h-3 text-text-subtle group-hover:text-green-500" />
             </button>
           ) : null}
           <button onClick={() => cancelTask(task.id)} className="p-1 hover:bg-red-900/20 rounded transition-colors group">
-            <XCircle className="w-3 h-3 text-[#858585] group-hover:text-red-500" />
+            <XCircle className="w-3 h-3 text-text-subtle group-hover:text-red-500" />
           </button>
         </div>
       </div>

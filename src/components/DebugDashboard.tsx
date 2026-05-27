@@ -33,8 +33,8 @@ export function DebugDashboard() {
   const latest = snapshots[snapshots.length - 1];
 
   return (
-    <div className="flex flex-col h-full bg-[#1e1e1e] text-[#cccccc] font-sans">
-      <div className="flex items-center gap-4 px-4 py-2 border-b border-[#333] bg-[#252526]">
+    <div className="flex flex-col h-full bg-surface-base text-text-primary font-sans">
+      <div className="flex items-center gap-4 px-4 py-2 border-b border-[#333] bg-surface-card">
         <div className="flex items-center gap-2">
           <Zap className="w-4 h-4 text-yellow-500" />
           <span className="text-xs font-bold uppercase tracking-wider">ForgeGuard Debugger</span>
@@ -45,7 +45,7 @@ export function DebugDashboard() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-md transition-all ${
-                activeTab === tab ? 'bg-[#007acc] text-white' : 'hover:bg-[#2d2d2d] text-[#858585]'
+                activeTab === tab ? 'bg-accent-intel text-white' : 'hover:bg-surface-accent text-text-subtle'
               }`}
             >
               {tab}

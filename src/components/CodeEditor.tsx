@@ -266,33 +266,33 @@ export function CodeEditor({ content, filename, onOpenFiles, onChange, onAiActio
                   setSelection(null);
                   setToolbarPos(null);
                 }}
-                className="flex items-center gap-1.5 px-3 py-2 hover:bg-[#3c3c3c] rounded text-[#cccccc] hover:text-white transition-colors text-xs font-medium"
+                className="flex items-center gap-1.5 px-3 py-2 hover:bg-border-subtle rounded text-text-primary hover:text-white transition-colors text-xs font-medium"
                 title="Explain this code"
               >
                 <MessageSquare className="w-3.5 h-3.5 text-accent-intel" />
                 <span>Explain</span>
               </button>
-              <div className="w-[1px] h-4 bg-[#3c3c3c] mx-0.5" />
+              <div className="w-[1px] h-4 bg-border-subtle mx-0.5" />
               <button
                 onClick={() => {
                   onAiAction?.('refactor', selection.text);
                   setSelection(null);
                   setToolbarPos(null);
                 }}
-                className="flex items-center gap-1.5 px-3 py-2 hover:bg-[#3c3c3c] rounded text-[#cccccc] hover:text-white transition-colors text-xs font-medium"
+                className="flex items-center gap-1.5 px-3 py-2 hover:bg-border-subtle rounded text-text-primary hover:text-white transition-colors text-xs font-medium"
                 title="Refactor this code"
               >
                 <Wand2 className="w-3.5 h-3.5 text-accent-intel" />
                 <span>Refactor</span>
               </button>
-              <div className="w-[1px] h-4 bg-[#3c3c3c] mx-0.5" />
+              <div className="w-[1px] h-4 bg-border-subtle mx-0.5" />
               <button
                 onClick={() => {
                   onAiAction?.('fix', selection.text);
                   setSelection(null);
                   setToolbarPos(null);
                 }}
-                className="flex items-center gap-1.5 px-3 py-2 hover:bg-[#3c3c3c] rounded text-[#cccccc] hover:text-white transition-colors text-xs font-medium"
+                className="flex items-center gap-1.5 px-3 py-2 hover:bg-border-subtle rounded text-text-primary hover:text-white transition-colors text-xs font-medium"
                 title="Fix bugs"
               >
                 <Bug className="w-3.5 h-3.5 text-text-subtle" />

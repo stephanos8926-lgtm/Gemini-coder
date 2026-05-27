@@ -36,22 +36,22 @@ export const TaskPanel: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#1e1e1e] border-l border-[#3c3c3c]">
-      <div className="p-3 border-b border-[#3c3c3c] flex justify-between items-center bg-[#252526]">
+    <div className="flex flex-col h-full bg-surface-base border-l border-border-subtle">
+      <div className="p-3 border-b border-border-subtle flex justify-between items-center bg-surface-card">
         <h2 className="text-sm font-semibold text-gray-200 flex items-center gap-2">
           <Activity size={16} /> Background Tasks
         </h2>
         <div className="flex gap-2">
           <button 
             onClick={handleCreate}
-            className="p-1 hover:bg-[#3c3c3c] rounded text-gray-400 hover:text-white transition-colors"
+            className="p-1 hover:bg-border-subtle rounded text-gray-400 hover:text-white transition-colors"
             title="Start Mock Agent Task"
           >
             <Play size={14} />
           </button>
           <button 
             onClick={() => RW_currentProjectId && fetchTasks(RW_currentProjectId)}
-            className={`p-1 hover:bg-[#3c3c3c] rounded text-gray-400 hover:text-white transition-colors ${isLoading ? 'animate-spin' : ''}`}
+            className={`p-1 hover:bg-border-subtle rounded text-gray-400 hover:text-white transition-colors ${isLoading ? 'animate-spin' : ''}`}
           >
             <RefreshCw size={14} />
           </button>
@@ -66,9 +66,9 @@ export const TaskPanel: React.FC = () => {
         ) : (
           <div className="space-y-2">
             {tasks.map(task => (
-              <div key={task.id} className="bg-[#252526] rounded-md border border-[#3c3c3c] overflow-hidden">
+              <div key={task.id} className="bg-surface-card rounded-md border border-border-subtle overflow-hidden">
                 <div 
-                  className="p-2 cursor-pointer hover:bg-[#2d2d2d] flex flex-col gap-1"
+                  className="p-2 cursor-pointer hover:bg-surface-accent flex flex-col gap-1"
                   onClick={() => setExpandedTask(expandedTask === task.id ? null : task.id)}
                 >
                   <div className="flex justify-between items-center">
@@ -79,7 +79,7 @@ export const TaskPanel: React.FC = () => {
                   </div>
                   
                   {/* Progress Bar */}
-                  <div className="w-full bg-[#1e1e1e] h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-surface-base h-1.5 rounded-full overflow-hidden">
                     <div 
                       className={`h-full transition-all duration-300 ${task.status === 'failed' ? 'bg-red-500' : task.status === 'completed' ? 'bg-green-500' : 'bg-blue-500'}`}
                       style={{ width: `${task.progress}%` }}
@@ -105,7 +105,7 @@ export const TaskPanel: React.FC = () => {
                 
                 {/* Expandable Logs */}
                 {expandedTask === task.id && (
-                  <div className="bg-[#1e1e1e] p-2 border-t border-[#3c3c3c] max-h-32 overflow-y-auto">
+                  <div className="bg-surface-base p-2 border-t border-border-subtle max-h-32 overflow-y-auto">
                     <div className="text-[10px] font-mono text-gray-400 flex flex-col gap-1">
                       {task.logs.length > 0 ? (
                         task.logs.map((log, i) => (

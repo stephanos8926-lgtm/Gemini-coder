@@ -20,7 +20,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({
     <div className="flex items-center gap-2 pl-1">
       <div className="hidden lg:flex flex-col items-end">
         <span className="text-[10px] font-bold text-white leading-none">{user.displayName || 'User'}</span>
-        <span className="text-[9px] text-[#858585] leading-none mt-0.5">{user.email}</span>
+        <span className="text-[9px] text-text-subtle leading-none mt-0.5">{user.email}</span>
       </div>
       {user?.role === 'admin' && (
         <a
@@ -37,10 +37,10 @@ export const UserProfile: React.FC<UserProfileProps> = ({
       <button
         onClick={onSignOut}
         id="header-signout-btn"
-        className="p-1.5 bg-[#3c3c3c] hover:bg-[#4c4c4c] rounded-full transition-all border border-[#4c4c4c]"
+        className="p-1.5 bg-border-subtle hover:bg-[#4c4c4c] rounded-full transition-all border border-[#4c4c4c]"
         title="Sign Out"
       >
-        <LogOut className="w-3.5 h-3.5 text-[#cccccc]" />
+        <LogOut className="w-3.5 h-3.5 text-text-primary" />
       </button>
     </div>
   ) : (
@@ -48,7 +48,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({
       <button
         onClick={onSignInGithub}
         id="header-signin-github-btn"
-        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white text-black hover:bg-[#e5e5e5] rounded-md transition-all"
+        className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white text-black hover:bg-text-primary rounded-md transition-all"
         title="Sign In with GitHub"
       >
         <Github className="w-3.5 h-3.5" />

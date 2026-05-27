@@ -113,7 +113,7 @@ export function FirebaseProvider({ children }: { children: ReactNode }) {
   }, []);
 
   if (isAuthLoading) {
-    return <div className="flex h-screen items-center justify-center bg-[#1e1e1e] text-white">Loading...</div>;
+    return <div className="flex h-screen items-center justify-center bg-surface-base text-white">Loading...</div>;
   }
 
   return (

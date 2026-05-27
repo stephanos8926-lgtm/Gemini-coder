@@ -22,7 +22,7 @@ export function ToolResultRenderer({ stdout, stderr, success }: RenderProps) {
   return (
     <>
       {stdout && (
-        <pre className="text-[#cccccc] whitespace-pre-wrap pl-5 border-l-2 border-[#3c3c3c] py-1 text-sm font-mono leading-relaxed">
+        <pre className="text-text-primary whitespace-pre-wrap pl-5 border-l-2 border-border-subtle py-1 text-sm font-mono leading-relaxed">
           {stdout}
         </pre>
       )}

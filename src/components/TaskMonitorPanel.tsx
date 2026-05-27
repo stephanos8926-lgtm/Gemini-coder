@@ -31,18 +31,18 @@ export function TaskMonitorPanel({ projectId = 'default' }: TaskMonitorPanelProp
 
   return (
     <div className="fixed bottom-24 right-96 w-80 z-50">
-      <div className="bg-[#1e1e1e]/95 backdrop-blur-md rounded-xl border border-[#333] shadow-2xl overflow-hidden">
+      <div className="bg-surface-base/95 backdrop-blur-md rounded-xl border border-[#333] shadow-2xl overflow-hidden">
         <div 
-          className="px-4 py-2 bg-[#252526] border-b border-[#333] flex items-center justify-between cursor-pointer hover:bg-[#2d2d2d] transition-colors"
+          className="px-4 py-2 bg-surface-card border-b border-[#333] flex items-center justify-between cursor-pointer hover:bg-surface-accent transition-colors"
           onClick={() => setIsExpanded(!isExpanded)}
         >
           <div className="flex items-center gap-2">
             <Cpu className="w-4 h-4 text-forge-ops" />
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#e5e5e5]">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-text-primary">
               Active Tasks ({activeTasks.length})
             </span>
           </div>
-          {isExpanded ? <ChevronDown className="w-3.5 h-3.5 text-[#858585]" /> : <ChevronUp className="w-3.5 h-3.5 text-[#858585]" />}
+          {isExpanded ? <ChevronDown className="w-3.5 h-3.5 text-text-subtle" /> : <ChevronUp className="w-3.5 h-3.5 text-text-subtle" />}
         </div>
 
         <AnimatePresence>
@@ -85,10 +85,10 @@ function TaskItem({ task }: { task: TaskData }) {
   const config = getStatusConfig(task.status);
 
   return (
-    <div className="bg-[#252526] rounded-lg border border-[#333] p-3 shadow-sm hover:border-[#444] transition-colors">
+    <div className="bg-surface-card rounded-lg border border-[#333] p-3 shadow-sm hover:border-[#444] transition-colors">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-[10px] font-medium text-[#cccccc] truncate">
+          <span className="text-[10px] font-medium text-text-primary truncate">
             {task.prompt.slice(0, 40)}...
           </span>
         </div>
@@ -101,11 +101,11 @@ function TaskItem({ task }: { task: TaskData }) {
       </div>
 
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-[9px] font-mono text-[#858585]">
+        <div className="flex items-center justify-between text-[9px] font-mono text-text-subtle">
           <span className="truncate pr-4">{task.currentStep}</span>
           <span>{Math.round(task.progress * 100)}%</span>
         </div>
-        <div className="w-full bg-[#1e1e1e] h-1 rounded-full overflow-hidden">
+        <div className="w-full bg-surface-base h-1 rounded-full overflow-hidden">
           <motion.div 
             initial={{ width: 0 }}
             animate={{ width: `${task.progress * 100}%` }}

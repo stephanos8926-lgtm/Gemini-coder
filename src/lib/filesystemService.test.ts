@@ -12,13 +12,7 @@ vi.mock('ky', () => {
   return { default: mockKy };
 });
 
-vi.mock('../utils/FileCacheManager', () => ({
-    fileCache: {
-        getFile: vi.fn(),
-        updateFile: vi.fn(),
-        invalidate: vi.fn()
-    }
-}));
+import { get, set, del } from 'idb-keyval';
 
 vi.mock('idb-keyval', () => ({
     get: vi.fn(),
@@ -45,21 +39,19 @@ describe('filesystemService', () => {
   });
 
   it('getFileContent returns cached content', async () => {
-    const { fileCache } = await import('../utils/FileCacheManager');
-    vi.mocked(fileCache.getFile).mockResolvedValue('cached content');
+    vi.mocked(get).mockResolvedValue('cached content');
     
     const content = await filesystemService.getFileContent('test.ts');
     expect(content).toBe('cached content');
-    expect(fileCache.getFile).toHaveBeenCalled();
+    expect(get).toHaveBeenCalled();
   });
 
   it('saveFile invalidates cache', async () => {
     const mockClient = filesystemService.client;
-    const { fileCache } = await import('../utils/FileCacheManager');
     vi.mocked(mockClient.post).mockReturnValue({ json: vi.fn().mockResolvedValue({}) } as any);
     
     await filesystemService.saveFile('test.ts', 'new content');
     expect(mockClient.post).toHaveBeenCalledWith('/api/files/save', expect.any(Object));
-    expect(fileCache.invalidate).toHaveBeenCalled();
+    expect(del).toHaveBeenCalled();
   });
 });

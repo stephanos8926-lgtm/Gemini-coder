@@ -41,7 +41,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
       return (
         <div className={`${isAppLevel ? 'min-h-screen' : 'h-full flex-1'} flex items-center justify-center bg-[#121212] p-4 overflow-hidden`}>
-          <div className="max-w-md w-full bg-[#1e1e1e] border border-red-900/30 rounded-lg p-6 shadow-2xl">
+          <div className="max-w-md w-full bg-surface-base border border-red-900/30 rounded-lg p-6 shadow-2xl">
             <div className="flex items-center gap-3 text-red-500 mb-4">
               <AlertCircle className="w-8 h-8 shrink-0" />
               <h1 className="text-xl font-semibold tracking-tight">
