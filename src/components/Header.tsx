@@ -74,6 +74,8 @@ export const Header: React.FC<HeaderProps> = ({
           id="toggle-left-sidebar-btn"
           className={`hidden sm:flex p-2 rounded-md transition-all ${isLeftSidebarOpen ? 'text-accent-intel bg-surface-base' : 'text-text-subtle hover:text-white'}`}
           title="Toggle Side Bar (Ctrl+B)"
+          aria-label="Toggle Side Bar"
+          aria-pressed={isLeftSidebarOpen}
         >
           <PanelLeft className="w-5 h-5" />
         </button>
@@ -125,6 +127,7 @@ export const Header: React.FC<HeaderProps> = ({
             id="header-save-all-btn"
             className="p-2 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded-md transition-all"
             title="Save All"
+            aria-label="Save All"
           >
             <Download className="w-4 h-4 rotate-180" />
           </button>
@@ -134,6 +137,7 @@ export const Header: React.FC<HeaderProps> = ({
             id="header-command-palette-btn"
             className="p-2 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded-md transition-all"
             title="Command Palette (Ctrl+K)"
+            aria-label="Command Palette"
           >
             <Search className="w-4 h-4" />
           </button>
@@ -143,6 +147,7 @@ export const Header: React.FC<HeaderProps> = ({
             id="header-git-btn"
             className="p-2 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded-md transition-all"
             title="Git Operations"
+            aria-label="Git Operations"
           >
             <GitBranch className="w-4 h-4" />
           </button>
@@ -152,6 +157,7 @@ export const Header: React.FC<HeaderProps> = ({
             id="header-settings-btn"
             className="p-2 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded-md transition-all"
             title="Settings"
+            aria-label="Settings"
           >
             <SettingsIcon className="w-4 h-4" />
           </button>
@@ -161,6 +167,8 @@ export const Header: React.FC<HeaderProps> = ({
             id="toggle-right-sidebar-btn"
             className={`hidden sm:flex p-2 rounded-md transition-all ${isRightSidebarOpen ? 'text-accent-intel bg-surface-base' : 'text-text-subtle hover:text-white'}`}
             title="Toggle AI Assistant"
+            aria-label="Toggle AI Assistant"
+            aria-pressed={isRightSidebarOpen}
           >
             <PanelRight className="w-5 h-5" />
           </button>
