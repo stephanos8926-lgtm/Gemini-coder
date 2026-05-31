@@ -15,16 +15,21 @@ export const ErudaToggle: React.FC = () => {
   };
 
   return (
-    <div className="flex items-center space-x-2 p-4 bg-gray-100 rounded-md">
-      <label htmlFor="eruda-toggle" className="text-sm font-medium text-gray-700">
+    <div className="flex items-center space-x-3 p-4 bg-surface-card border border-border-subtle rounded-lg shadow-sm">
+      <label htmlFor="eruda-toggle" className="text-sm font-medium text-text-primary">
         Enable Mobile Debug Console (Eruda)
       </label>
       <button
         id="eruda-toggle"
         onClick={toggle}
-        className={`px-3 py-1 rounded text-white ${enabled ? 'bg-green-600' : 'bg-gray-400'}`}
+        aria-pressed={enabled}
+        className={`px-3 py-1.5 rounded-md text-white text-xs font-bold uppercase tracking-wider transition-all ${
+          enabled
+            ? 'bg-accent-ops hover:opacity-90 shadow-lg shadow-accent-ops/20'
+            : 'bg-surface-accent text-text-subtle hover:text-text-primary'
+        }`}
       >
-        {enabled ? 'On' : 'Off'}
+        {enabled ? 'Enabled' : 'Disabled'}
       </button>
     </div>
   );
