@@ -220,10 +220,20 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
                 exit={{ opacity: 0, scale: 0.95, backgroundColor: 'rgba(248, 113, 113, 0.2)' }}
                 transition={{ duration: 0.5 }}
                 key={`file-${fullPath}`}
-                className={`flex items-center justify-between group cursor-pointer hover:bg-[#2a2d2e] py-1 px-2 ${selectedFile === fullPath ? 'bg-[#37373d] text-white' : 'text-[#cccccc]'}`}
+                role="button"
+                tabIndex={0}
+                className={`flex items-center justify-between group cursor-pointer hover:bg-[#2a2d2e] py-1 px-2 outline-none focus-visible:ring-1 focus-visible:ring-accent-intel/50 ${selectedFile === fullPath ? 'bg-[#37373d] text-white' : 'text-[#cccccc]'}`}
                 style={{ paddingLeft: `${depth * 12 + 8}px` }}
                 onClick={() => onSelect(fullPath)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelect(fullPath);
+                  }
+                }}
                 onContextMenu={(e) => handleContextMenu(e, fullPath, true)}
+                aria-label={`File: ${key}`}
+                aria-selected={selectedFile === fullPath}
               >
                 <div className="flex items-center gap-2 truncate flex-1">
                   <FileIcon filename={key} className="w-4 h-4" />
@@ -238,6 +248,7 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
                       onClick={(e) => { e.stopPropagation(); onDownload(fullPath); }}
                       className="p-1 hover:bg-[#4d4d4d] rounded text-[#cccccc] hover:text-white"
                       title="Download file"
+                      aria-label={`Download ${key}`}
                     >
                       <Download className="w-3.5 h-3.5" />
                     </button>
@@ -246,6 +257,7 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
                         onClick={(e) => { e.stopPropagation(); onRename(fullPath); }}
                         className="p-1 hover:bg-[#4d4d4d] rounded text-[#cccccc] hover:text-white"
                         title="Rename file"
+                        aria-label={`Rename ${key}`}
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
@@ -255,6 +267,7 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
                         onClick={(e) => { e.stopPropagation(); onDelete(fullPath); }}
                         className="p-1 hover:bg-red-900/50 rounded text-red-400 hover:text-red-300"
                         title="Delete file"
+                        aria-label={`Delete ${key}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -267,10 +280,20 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
             return (
               <motion.div layout key={`folder-${fullPath}`} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, scale: 0.95 }}>
                 <div
-                  className="flex items-center gap-2 cursor-pointer hover:bg-[#2a2d2e] py-1 px-2 text-[#cccccc]"
+                  role="button"
+                  tabIndex={0}
+                  className="flex items-center gap-2 cursor-pointer hover:bg-[#2a2d2e] py-1 px-2 text-[#cccccc] outline-none focus-visible:ring-1 focus-visible:ring-accent-intel/50"
                   style={{ paddingLeft: `${depth * 12 + 8}px` }}
                   onClick={() => toggleFolder(fullPath)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleFolder(fullPath);
+                    }
+                  }}
                   onContextMenu={(e) => handleContextMenu(e, fullPath, false)}
+                  aria-label={`Folder: ${key}`}
+                  aria-expanded={isExpanded}
                 >
                   {isExpanded ? <FolderOpen className="w-4 h-4 text-blue-300" /> : <Folder className="w-4 h-4 text-blue-300" />}
                   <span className="text-sm">{key}</span>
@@ -306,6 +329,7 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
               onClick={onImportZip}
               className="p-1 text-[#cccccc] hover:text-white hover:bg-[#3c3c3c] rounded transition-colors"
               title="Import ZIP"
+              aria-label="Import ZIP"
             >
               <Upload className="w-4 h-4" />
             </button>
@@ -314,6 +338,7 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
                 onClick={() => handleCreateFile('/')}
                 className="p-1 text-[#cccccc] hover:text-white hover:bg-[#3c3c3c] rounded transition-colors"
                 title="New File"
+                aria-label="Create New File"
               >
                 <FilePlus className="w-4 h-4" />
               </button>
@@ -322,6 +347,7 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
               onClick={onDownloadZip}
               className="p-1 text-[#007acc] hover:text-[#005f9e] hover:bg-[#3c3c3c] rounded transition-colors"
               title="Download ZIP"
+              aria-label="Download Workspace ZIP"
             >
               <Download className="w-4 h-4" />
             </button>
