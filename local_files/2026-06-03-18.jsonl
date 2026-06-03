@@ -1,0 +1,13 @@
+{"type":"info","payload":{"message":"Initializing express app..."},"timestamp":1780512741815,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Workspace root initialized","meta":{"WORKSPACE_ROOT":"/app/workspaces"}},"timestamp":1780512741915,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Upload directory initialized","meta":{"UPLOAD_DIR":"/app/uploads"}},"timestamp":1780512741941,"context":{"moduleName":"server"}}
+{"type":"error","payload":{"message":"CRITICAL: ADMIN_EMAIL environment variable is not set"},"timestamp":1780512741950,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"RapidForge Server running on http://localhost:3000"},"timestamp":1780512742845,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Initializing express app..."},"timestamp":1780512844964,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Workspace root initialized","meta":{"WORKSPACE_ROOT":"/app/workspaces"}},"timestamp":1780512845104,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Upload directory initialized","meta":{"UPLOAD_DIR":"/app/uploads"}},"timestamp":1780512845116,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"RapidForge Server running on http://localhost:3000"},"timestamp":1780512845944,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Initializing express app..."},"timestamp":1780513078047,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Workspace root initialized","meta":{"WORKSPACE_ROOT":"/app/workspaces"}},"timestamp":1780513078176,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Upload directory initialized","meta":{"UPLOAD_DIR":"/app/uploads"}},"timestamp":1780513078189,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"RapidForge Server running on http://localhost:3000"},"timestamp":1780513078208,"context":{"moduleName":"server"}}
