@@ -28,7 +28,7 @@ interface ContextMenuState {
   isFile: boolean;
 }
 
-export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownload, onDownloadZip, onImportZip, onDelete, onRename, onCreateFile, onFolderExpand, showDetails = false }: FileTreeProps) {
+export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownload, onDownloadZip, onImportZip, onDelete, onRename, onCreateFile, onCreateFolder, onFolderExpand, showDetails = false }: FileTreeProps) {
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(new Set(['/']));
   const [searchQuery, setSearchQuery] = useState('');
   const [contextMenu, setContextMenu] = useState<ContextMenuState | null>(null);
@@ -220,10 +220,13 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
                 exit={{ opacity: 0, scale: 0.95, backgroundColor: 'rgba(248, 113, 113, 0.2)' }}
                 transition={{ duration: 0.5 }}
                 key={`file-${fullPath}`}
-                className={`flex items-center justify-between group cursor-pointer hover:bg-[#2a2d2e] py-1 px-2 ${selectedFile === fullPath ? 'bg-[#37373d] text-white' : 'text-[#cccccc]'}`}
+                className={`flex items-center justify-between group cursor-pointer hover:bg-surface-accent/50 py-1 px-2 focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none rounded ${selectedFile === fullPath ? 'bg-surface-accent text-text-primary' : 'text-text-subtle'}`}
                 style={{ paddingLeft: `${depth * 12 + 8}px` }}
                 onClick={() => onSelect(fullPath)}
                 onContextMenu={(e) => handleContextMenu(e, fullPath, true)}
+                tabIndex={0}
+                role="button"
+                aria-label={`File ${key}`}
               >
                 <div className="flex items-center gap-2 truncate flex-1">
                   <FileIcon filename={key} className="w-4 h-4" />
@@ -232,20 +235,22 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
                   {showDetails && fileData.isModified && <span className="text-[10px] px-1 bg-blue-900/50 text-blue-400 rounded shrink-0">MODIFIED</span>}
                 </div>
                 <div className="flex items-center gap-4 shrink-0">
-                  {showDetails && <span className="text-[10px] text-[#858585] w-16 text-right tabular-nums">{formatSize(fileData.size || 0)}</span>}
+                  {showDetails && <span className="text-[10px] text-text-subtle w-16 text-right tabular-nums">{formatSize(fileData.size || 0)}</span>}
                   <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     <button
                       onClick={(e) => { e.stopPropagation(); onDownload(fullPath); }}
-                      className="p-1 hover:bg-[#4d4d4d] rounded text-[#cccccc] hover:text-white"
+                      className="p-1 hover:bg-surface-accent rounded text-text-subtle hover:text-text-primary focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
                       title="Download file"
+                      aria-label="Download file"
                     >
                       <Download className="w-3.5 h-3.5" />
                     </button>
                     {onRename && (
                       <button
                         onClick={(e) => { e.stopPropagation(); onRename(fullPath); }}
-                        className="p-1 hover:bg-[#4d4d4d] rounded text-[#cccccc] hover:text-white"
+                        className="p-1 hover:bg-surface-accent rounded text-text-subtle hover:text-text-primary focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
                         title="Rename file"
+                        aria-label="Rename file"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
@@ -253,8 +258,9 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
                     {onDelete && (
                       <button
                         onClick={(e) => { e.stopPropagation(); onDelete(fullPath); }}
-                        className="p-1 hover:bg-red-900/50 rounded text-red-400 hover:text-red-300"
+                        className="p-1 hover:bg-accent-security/20 rounded text-accent-security hover:text-accent-security/80 focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
                         title="Delete file"
+                        aria-label="Delete file"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -267,10 +273,14 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
             return (
               <motion.div layout key={`folder-${fullPath}`} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, scale: 0.95 }}>
                 <div
-                  className="flex items-center gap-2 cursor-pointer hover:bg-[#2a2d2e] py-1 px-2 text-[#cccccc]"
+                  className="flex items-center gap-2 cursor-pointer hover:bg-surface-accent/50 py-1 px-2 text-text-subtle focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none rounded"
                   style={{ paddingLeft: `${depth * 12 + 8}px` }}
                   onClick={() => toggleFolder(fullPath)}
                   onContextMenu={(e) => handleContextMenu(e, fullPath, false)}
+                  tabIndex={0}
+                  role="button"
+                  aria-expanded={isExpanded}
+                  aria-label={`Folder ${key}`}
                 >
                   {isExpanded ? <FolderOpen className="w-4 h-4 text-blue-300" /> : <Folder className="w-4 h-4 text-blue-300" />}
                   <span className="text-sm">{key}</span>
@@ -297,31 +307,44 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#252526] border-l border-[#3c3c3c] relative">
-      <div className="flex flex-col border-b border-[#3c3c3c]">
+    <div className="flex flex-col h-full bg-surface-card border-l border-border-subtle relative">
+      <div className="flex flex-col border-b border-border-subtle">
         <div className="flex items-center justify-between px-4 py-2">
-          <span className="text-xs font-semibold text-[#cccccc] uppercase tracking-wider">Explorer</span>
+          <span className="text-xs font-semibold text-text-subtle uppercase tracking-wider">Explorer</span>
           <div className="flex items-center gap-1">
             <button
               onClick={onImportZip}
-              className="p-1 text-[#cccccc] hover:text-white hover:bg-[#3c3c3c] rounded transition-colors"
+              className="p-1 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded transition-colors focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
               title="Import ZIP"
+              aria-label="Import ZIP"
             >
               <Upload className="w-4 h-4" />
             </button>
             {onCreateFile && (
               <button
                 onClick={() => handleCreateFile('/')}
-                className="p-1 text-[#cccccc] hover:text-white hover:bg-[#3c3c3c] rounded transition-colors"
+                className="p-1 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded transition-colors focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
                 title="New File"
+                aria-label="New File"
               >
                 <FilePlus className="w-4 h-4" />
               </button>
             )}
+            {onCreateFolder && (
+              <button
+                onClick={() => handleCreateFolder('/')}
+                className="p-1 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded transition-colors focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
+                title="New Folder"
+                aria-label="New Folder"
+              >
+                <FolderPlus className="w-4 h-4" />
+              </button>
+            )}
             <button
               onClick={onDownloadZip}
-              className="p-1 text-[#007acc] hover:text-[#005f9e] hover:bg-[#3c3c3c] rounded transition-colors"
+              className="p-1 text-accent-intel hover:text-accent-intel/80 hover:bg-surface-accent rounded transition-colors focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
               title="Download ZIP"
+              aria-label="Download ZIP"
             >
               <Download className="w-4 h-4" />
             </button>
@@ -331,25 +354,27 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
         {/* Search Input */}
         <div className="px-3 pb-2">
           <div className="relative group">
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#858585] group-focus-within:text-[#007acc] transition-colors" />
+            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-subtle group-focus-within:text-accent-intel transition-colors" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search files..."
-              className="w-full bg-[#1e1e1e] border border-[#3c3c3c] rounded-md pl-8 pr-8 py-1 text-xs text-[#d4d4d4] focus:outline-none focus:border-[#007acc] transition-all"
+              className="w-full bg-surface-base border border-border-subtle rounded-md pl-8 pr-8 py-1 text-xs text-text-primary focus:outline-none focus:border-accent-intel/50 focus:ring-1 focus:ring-accent-intel/20 transition-all"
+              aria-label="Search files"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 hover:bg-[#3c3c3c] rounded text-[#858585] hover:text-white transition-colors"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 hover:bg-surface-accent rounded text-text-subtle hover:text-text-primary transition-colors focus-visible:ring-1 focus-visible:ring-accent-intel/50 outline-none"
+                aria-label="Clear search"
               >
                 <X className="w-3 h-3" />
               </button>
             )}
           </div>
         </div>
-        <div className="flex items-center px-4 py-1 text-[10px] text-[#858585] border-b border-[#3c3c3c]">
+        <div className="flex items-center px-4 py-1 text-[10px] text-text-subtle border-b border-border-subtle">
           <span className="flex-1">Name</span>
           <span className="w-16 text-right">Size</span>
         </div>
@@ -358,8 +383,8 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
       <div className="flex-1 overflow-y-auto py-2 custom-scrollbar">
         {Object.keys(files).length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full px-4 text-center space-y-3 opacity-50">
-            <Folder className="w-8 h-8 text-[#858585]" />
-            <div className="text-xs text-[#858585] italic">
+            <Folder className="w-8 h-8 text-text-subtle" />
+            <div className="text-xs text-text-subtle italic">
               No files in this workspace.<br/>
               Create a file to get started.
             </div>
@@ -378,19 +403,19 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.1 }}
             ref={menuRef}
-            className="fixed z-[100] bg-[#252526] border border-[#454545] rounded-md shadow-xl py-1 min-w-[160px]"
+            className="fixed z-[100] bg-surface-card border border-border-subtle rounded-md shadow-xl py-1 min-w-[160px]"
             style={{ top: contextMenu.y, left: contextMenu.x }}
           >
             <button
               onClick={() => { onSelect(contextMenu.path); setContextMenu(null); }}
-              className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-[#cccccc] hover:bg-[#094771] hover:text-white transition-colors"
+              className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-text-subtle hover:bg-accent-intel/20 hover:text-text-primary transition-colors"
             >
               <FileIcon filename={contextMenu.path} className="w-4 h-4" />
               Open
             </button>
             <button
               onClick={() => copyPath(contextMenu.path)}
-              className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-[#cccccc] hover:bg-[#094771] hover:text-white transition-colors"
+              className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-text-subtle hover:bg-accent-intel/20 hover:text-text-primary transition-colors"
             >
               <Copy className="w-4 h-4" />
               Copy Path
@@ -399,25 +424,25 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
               <>
                 <button
                   onClick={() => handleCreateFile(contextMenu.path)}
-                  className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-[#cccccc] hover:bg-[#094771] hover:text-white transition-colors"
+                  className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-text-subtle hover:bg-accent-intel/20 hover:text-text-primary transition-colors"
                 >
                   <FilePlus className="w-4 h-4 text-green-400" />
                   New File
                 </button>
                 <button
                   onClick={() => handleCreateFolder(contextMenu.path)}
-                  className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-[#cccccc] hover:bg-[#094771] hover:text-white transition-colors"
+                  className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-text-subtle hover:bg-accent-intel/20 hover:text-text-primary transition-colors"
                 >
-                  <FolderPlus className="w-4 h-4 text-blue-400" />
+                  <FolderPlus className="w-4 h-4 text-accent-intel" />
                   New Folder
                 </button>
               </>
             )}
-            <div className="h-px bg-[#454545] my-1" />
+            <div className="h-px bg-border-subtle my-1" />
             {onRename && (
               <button
                 onClick={() => handleRename(contextMenu.path)}
-                className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-[#cccccc] hover:bg-[#094771] hover:text-white transition-colors"
+                className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-text-subtle hover:bg-accent-intel/20 hover:text-text-primary transition-colors"
               >
                 <Edit2 className="w-4 h-4" />
                 Rename
@@ -426,16 +451,16 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
             {onDelete && (
               <button
                 onClick={() => { onDelete(contextMenu.path); setContextMenu(null); }}
-                className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-red-400 hover:bg-[#094771] hover:text-white transition-colors"
+                className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-red-400 hover:bg-accent-intel/20 hover:text-text-primary transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
                 Delete
               </button>
             )}
-            <div className="h-px bg-[#454545] my-1" />
+            <div className="h-px bg-border-subtle my-1" />
             <button
               onClick={() => { onDownload(contextMenu.path); setContextMenu(null); }}
-              className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-[#cccccc] hover:bg-[#094771] hover:text-white transition-colors"
+              className="w-full flex items-center gap-2 px-3 py-1.5 text-sm text-text-subtle hover:bg-accent-intel/20 hover:text-text-primary transition-colors"
             >
               <Download className="w-4 h-4" />
               Download
