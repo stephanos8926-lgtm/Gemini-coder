@@ -12,11 +12,11 @@ export const StatusBar: React.FC<StatusBarProps> = ({ isTerminalVisible, onToggl
   return (
     <div className="h-6 w-full bg-accent-intel text-white flex items-center justify-between px-3 text-[10px] sm:text-[11px] font-medium select-none z-50">
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-1.5 opacity-90">
+        <div className="flex items-center gap-1.5 opacity-90" aria-label="App Version">
           <ShieldCheck className="w-3 h-3" />
           <span>v{APP_VERSION}</span>
         </div>
-        <div className="flex items-center gap-1.5 opacity-90">
+        <div className="flex items-center gap-1.5 opacity-90" aria-label="System Status">
           <Cpu className="w-3 h-3" />
           <span>System Healthy</span>
         </div>
@@ -25,7 +25,9 @@ export const StatusBar: React.FC<StatusBarProps> = ({ isTerminalVisible, onToggl
       <div className="flex items-center gap-4">
         <button 
           onClick={onToggleTerminal}
-          className={`flex items-center gap-1.5 transition-colors ${isTerminalVisible ? 'text-white' : 'text-white/70 hover:text-white'}`}
+          aria-label="Toggle Terminal"
+          aria-pressed={isTerminalVisible}
+          className={`flex items-center gap-1.5 transition-colors focus-visible:ring-1 focus-visible:ring-white/50 outline-none ${isTerminalVisible ? 'text-white' : 'text-white/70 hover:text-white'}`}
         >
           <Terminal className="w-3 h-3" />
           <span>Terminal: {isTerminalVisible ? 'Active' : 'Hidden'}</span>
