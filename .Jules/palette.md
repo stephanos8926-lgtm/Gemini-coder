@@ -1,0 +1,3 @@
+## 2026-06-13 - Standardizing Focus States and ARIA Labels
+**Learning:** Standardizing accessibility across a complex IDE requires a consistent approach to focus indicators (`focus-visible:ring-2`) and ARIA attributes (labels and pressed states). Using semantic theme variables (`accent-intel`) for focus rings ensures they remain visible and brand-aligned regardless of the specific background.
+**Action:** Always pair `outline-none` with `focus-visible:ring-2 focus-visible:ring-accent-intel/50` on all interactive elements to maintain keyboard accessibility while matching the high-fidelity design aesthetic.

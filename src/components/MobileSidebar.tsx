@@ -54,38 +54,38 @@ export function MobileSidebar({
   const [isProjectFilesOpen, setIsProjectFilesOpen] = useState(true);
 
   return (
-    <div className="flex flex-col h-full bg-[#1e1e1e] text-[#d4d4d4]">
+    <div className="flex flex-col h-full bg-surface-base text-text-primary">
       {/* Header */}
-      <div className="flex items-center justify-between bg-[#252526] border-b border-[#3c3c3c] px-4 py-3">
+      <div className="flex items-center justify-between bg-surface-card border-b border-border-subtle px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-lg text-[#007acc]">&gt;_</span>
-          <span className="font-bold text-lg text-[#e5e5e5]">GIDE</span>
+          <span className="font-bold text-lg text-accent-intel">&gt;_</span>
+          <span className="font-bold text-lg text-text-primary">RapidForge</span>
         </div>
-        <button onClick={onClose} className="p-1 hover:bg-[#3c3c3c] rounded">
-          <X className="w-5 h-5 text-[#858585]" />
+        <button onClick={onClose} className="p-1 hover:bg-surface-accent rounded" aria-label="Close Sidebar">
+          <X className="w-5 h-5 text-text-subtle" />
         </button>
       </div>
 
       <div className="flex-1 overflow-y-auto">
         {/* Current Workspace */}
-        <div className="p-4 border-b border-[#3c3c3c]">
-          <div className="text-[10px] font-bold text-[#858585] uppercase tracking-widest mb-2">CURRENT WORKSPACE</div>
-          <div className="flex items-center justify-between bg-[#252526] p-3 rounded-lg border border-[#3c3c3c]">
-            <div className="flex items-center gap-2 text-[#007acc]">
+        <div className="p-4 border-b border-border-subtle">
+          <div className="text-[10px] font-bold text-text-subtle uppercase tracking-widest mb-2">CURRENT WORKSPACE</div>
+          <div className="flex items-center justify-between bg-surface-card p-3 rounded-lg border border-border-subtle">
+            <div className="flex items-center gap-2 text-accent-intel">
               <FolderOpen className="w-4 h-4" />
               <span className="text-sm truncate">{workspaceName ? workspaceName.split('/').pop() : 'Default'}</span>
             </div>
-            <button onClick={onShowWorkspaceModal} className="text-xs text-[#007acc] hover:underline">Switch</button>
+            <button onClick={onShowWorkspaceModal} className="text-xs text-accent-intel hover:underline">Switch</button>
           </div>
         </div>
 
         {/* Project Files */}
-        <div className="border-b border-[#3c3c3c]">
+        <div className="border-b border-border-subtle">
           <button 
             onClick={() => setIsProjectFilesOpen(!isProjectFilesOpen)}
-            className="flex items-center justify-between w-full p-4 hover:bg-[#252526]"
+            className="flex items-center justify-between w-full p-4 hover:bg-surface-card"
           >
-            <div className="flex items-center gap-2 font-bold text-sm text-[#e5e5e5]">
+            <div className="flex items-center gap-2 font-bold text-sm text-text-primary">
               <FilePlus className="w-4 h-4" /> Project Files
             </div>
             {isProjectFilesOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -93,13 +93,13 @@ export function MobileSidebar({
           {isProjectFilesOpen && (
             <div className="px-4 pb-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold text-[#858585] uppercase tracking-widest">EXPLORER</span>
+                <span className="text-[10px] font-bold text-text-subtle uppercase tracking-widest">EXPLORER</span>
                 <div className="flex gap-2">
-                  <button onClick={onCreateFile} className="p-1 hover:bg-[#3c3c3c] rounded"><FilePlus className="w-4 h-4 text-[#858585]" /></button>
-                  <button onClick={onDownloadZip} className="p-1 hover:bg-[#3c3c3c] rounded"><Download className="w-4 h-4 text-[#858585]" /></button>
+                  <button onClick={onCreateFile} className="p-1 hover:bg-surface-accent rounded" aria-label="New File"><FilePlus className="w-4 h-4 text-text-subtle" /></button>
+                  <button onClick={onDownloadZip} className="p-1 hover:bg-surface-accent rounded" aria-label="Download ZIP"><Download className="w-4 h-4 text-text-subtle" /></button>
                 </div>
               </div>
-              <input type="text" placeholder="Search files..." className="w-full bg-[#252526] border border-[#3c3c3c] rounded px-3 py-2 text-sm mb-2" />
+              <input type="text" placeholder="Search files..." className="w-full bg-surface-card border border-border-subtle rounded px-3 py-2 text-sm mb-2 focus:outline-none focus:ring-1 focus:ring-accent-intel/50" />
               <FileTree
                 files={fileStore}
                 selectedFile={selectedFile}
@@ -119,11 +119,11 @@ export function MobileSidebar({
         </div>
 
         {/* Other Sections */}
-        <button onClick={() => { onClose(); onShowSearchPanel(); }} className="flex items-center gap-3 w-full p-4 hover:bg-[#252526] border-b border-[#3c3c3c]">
-          <Search className="w-4 h-4 text-[#858585]" /> <span className="text-sm">Global Search</span>
+        <button onClick={() => { onClose(); onShowSearchPanel(); }} className="flex items-center gap-3 w-full p-4 hover:bg-surface-card border-b border-border-subtle">
+          <Search className="w-4 h-4 text-text-subtle" /> <span className="text-sm">Global Search</span>
         </button>
-        <button onClick={() => { onClose(); onShowCommandPalette(); }} className="flex items-center gap-3 w-full p-4 hover:bg-[#252526] border-b border-[#3c3c3c]">
-          <Zap className="w-4 h-4 text-[#858585]" /> <span className="text-sm">Quick Actions</span>
+        <button onClick={() => { onClose(); onShowCommandPalette(); }} className="flex items-center gap-3 w-full p-4 hover:bg-surface-card border-b border-border-subtle">
+          <Zap className="w-4 h-4 text-text-subtle" /> <span className="text-sm">Quick Actions</span>
         </button>
         <button 
           onClick={() => { 
@@ -133,17 +133,17 @@ export function MobileSidebar({
             (window as any).setBottomTab?.('debug');
             (window as any).setMobileView?.('preview');
           }} 
-          className="flex items-center gap-3 w-full p-4 hover:bg-[#252526] border-b border-[#3c3c3c]"
+          className="flex items-center gap-3 w-full p-4 hover:bg-surface-card border-b border-border-subtle"
         >
-          <Bug className="w-4 h-4 text-[#858585]" /> <span className="text-sm">Live Debugger</span>
+          <Bug className="w-4 h-4 text-text-subtle" /> <span className="text-sm">Live Debugger</span>
         </button>
-        <button onClick={onShowSettingsModal} className="flex items-center gap-3 w-full p-4 hover:bg-[#252526] border-b border-[#3c3c3c]">
-          <Settings className="w-4 h-4 text-[#858585]" /> <span className="text-sm">Settings & AI</span>
+        <button onClick={onShowSettingsModal} className="flex items-center gap-3 w-full p-4 hover:bg-surface-card border-b border-border-subtle">
+          <Settings className="w-4 h-4 text-text-subtle" /> <span className="text-sm">Settings & AI</span>
         </button>
       </div>
 
       {/* Footer */}
-      <div className="p-4 border-t border-[#3c3c3c] bg-[#252526] flex items-center justify-between text-[10px] text-[#858585]">
+      <div className="p-4 border-t border-border-subtle bg-surface-card flex items-center justify-between text-[10px] text-text-subtle">
         <div className="flex items-center gap-1">
           <div className="w-2 h-2 rounded-full bg-green-500" /> CONNECTED
         </div>
