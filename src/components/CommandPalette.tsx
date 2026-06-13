@@ -50,7 +50,7 @@ export function CommandPalette({
   const items: CommandItem[] = [
     ...files.map((f, i) => ({
       id: `file-${f}-${i}`,
-      icon: <File className="w-4 h-4 text-[#007acc]" />,
+      icon: <File className="w-4 h-4 text-accent-intel" />,
       label: f,
       category: 'Files' as const,
       action: () => onSelectFile(f)
@@ -85,7 +85,7 @@ export function CommandPalette({
     },
     {
       id: 'settings',
-      icon: <Settings className="w-4 h-4 text-[#858585]" />,
+      icon: <Settings className="w-4 h-4 text-text-subtle" />,
       label: 'Open Settings',
       category: 'Settings' as const,
       action: onOpenSettings
@@ -200,7 +200,7 @@ export function CommandPalette({
             <span className="flex items-center gap-1"><span className="px-1 bg-surface-accent rounded">Enter</span> to select</span>
             <span className="flex items-center gap-1"><span className="px-1 bg-surface-accent rounded">Esc</span> to close</span>
           </div>
-          <div className="font-mono">GIDE v1.0</div>
+          <div className="font-mono">RapidForge v1.0</div>
         </div>
       </motion.div>
     </div>
