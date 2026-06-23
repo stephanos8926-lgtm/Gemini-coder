@@ -1,0 +1,4 @@
+{"type":"info","payload":{"message":"Initializing express app..."},"timestamp":1782241597667,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Workspace root initialized","meta":{"WORKSPACE_ROOT":"/app/workspaces"}},"timestamp":1782241597797,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"Upload directory initialized","meta":{"UPLOAD_DIR":"/app/uploads"}},"timestamp":1782241597803,"context":{"moduleName":"server"}}
+{"type":"info","payload":{"message":"RapidForge Server running on http://localhost:3000"},"timestamp":1782241598848,"context":{"moduleName":"server"}}
