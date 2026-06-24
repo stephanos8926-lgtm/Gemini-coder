@@ -40,6 +40,7 @@ describe('gemini', () => {
   it('callGemini should throw on error', async () => {
     (fetch as any).mockResolvedValue({
       ok: false,
+      status: 500,
       text: vi.fn().mockResolvedValue('API Error')
     });
 
