@@ -212,7 +212,7 @@ export const MessageBubble = ({
         {/* User identification and copy */}
         <div className="flex items-center gap-3 px-1">
           <span className="text-[9px] text-[#858585] font-bold uppercase tracking-widest opacity-60">
-            {isUser ? (settings.userName || 'You') : 'GIDE AI'}
+            {isUser ? (settings.userName || 'You') : 'RapidForge AI'}
           </span>
         </div>
       </div>
