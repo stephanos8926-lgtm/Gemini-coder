@@ -1,0 +1,3 @@
+## 2026-06-26 - [Rebranding & Accessibility Sync]
+**Learning:** Inconsistent branding (GIDE vs RapidForge) and hardcoded colors across components degrade the "premium" feel and maintainability. Icon-only buttons without ARIA labels and missing keyboard navigation in the FileTree were significant accessibility gaps.
+**Action:** Always synchronize UI rebranding with the `RW_APP_NAME` constant. Use semantic Tailwind variables (e.g., `bg-surface-card`, `accent-intel`) instead of hex codes. Ensure every interactive element is keyboard-accessible with `focus-visible` rings and appropriate ARIA attributes (`aria-pressed`, `aria-label`).
