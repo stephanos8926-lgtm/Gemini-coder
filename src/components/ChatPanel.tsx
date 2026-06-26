@@ -27,18 +27,18 @@ renderer.code = ({ text, lang }: { text: string; lang?: string }) => {
   const isLarge = text.split('\n').length > 10;
   
   return `
-    <div class="code-block-wrapper relative group my-4 rounded-lg overflow-hidden border border-[#3c3c3c] bg-[#0d0d0d]" data-large="${isLarge}">
-      <div class="flex items-center justify-between px-3 py-1.5 bg-[#1a1a1a] border-b border-[#3c3c3c]">
-        <span class="text-[10px] font-bold text-[#858585] uppercase tracking-widest">${language}</span>
-        <button class="copy-btn p-1 hover:bg-[#3c3c3c] rounded transition-colors" data-code="${encodeURIComponent(text)}">
-          <svg class="w-3 h-3 text-[#858585]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+    <div class="code-block-wrapper relative group my-4 rounded-lg overflow-hidden border border-border-subtle bg-surface-base" data-large="${isLarge}">
+      <div class="flex items-center justify-between px-3 py-1.5 bg-surface-card border-b border-border-subtle">
+        <span class="text-[10px] font-bold text-text-subtle uppercase tracking-widest">${language}</span>
+        <button class="copy-btn p-1 hover:bg-surface-accent rounded transition-colors focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus-visible:outline-none" aria-label="Copy Code" data-code="${encodeURIComponent(text)}">
+          <svg class="w-3 h-3 text-text-subtle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
         </button>
       </div>
       <div class="code-content ${isLarge ? 'max-h-[300px] overflow-y-auto' : ''} p-4 text-[12px] font-mono leading-relaxed">
         <pre><code class="hljs language-${language}">${highlighted}</code></pre>
       </div>
       ${isLarge ? `
-        <button class="expand-btn absolute bottom-0 left-0 right-0 py-2 bg-gradient-to-t from-[#0d0d0d] to-transparent text-[10px] font-bold text-[#007acc] hover:text-[#3794ff] transition-all flex items-center justify-center gap-1">
+        <button class="expand-btn absolute bottom-0 left-0 right-0 py-2 bg-gradient-to-t from-surface-base to-transparent text-[10px] font-bold text-accent-intel hover:text-accent-intel/80 transition-all flex items-center justify-center gap-1 focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus-visible:outline-none">
           <span>Show More</span>
         </button>
       ` : ''}
@@ -196,8 +196,9 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
         <div className="flex items-center gap-2">
           <button
             onClick={onNewChat}
-            className="p-1.5 hover:bg-surface-accent rounded-lg transition-colors"
+            className="p-1.5 hover:bg-surface-accent rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus-visible:outline-none"
             title="New Chat"
+            aria-label="New Chat"
           >
             <Plus className="w-4 h-4 text-text-subtle" />
           </button>
@@ -205,7 +206,7 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
             <Sparkles className="w-4 h-4 text-accent-intel" />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-sm text-text-primary tracking-tight uppercase leading-none">AI Assistant</span>
+            <span className="font-bold text-sm text-text-primary tracking-tight uppercase leading-none">RapidForge AI</span>
             <span className="text-[9px] text-accent-intel font-bold uppercase tracking-widest mt-0.5 leading-none">
               {settings.aiPersona === 'custom' ? 'Custom Persona' : settings.aiPersona}
             </span>
@@ -214,16 +215,15 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
         <div className="flex items-center gap-2">
           <button
             onClick={() => {
-              // This is a bit of a hack since we don't have direct access to updateSetting here
-              // but we can trigger it via a custom event or just rely on the SettingsModal
-              // For now, let's just show the status and link to settings
+              // Settings trigger
             }}
-            className={`flex items-center gap-1.5 px-2 py-1 rounded-md border transition-all ${
+            className={`flex items-center gap-1.5 px-2 py-1 rounded-md border transition-all focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus-visible:outline-none ${
               settings.aiChainOfThought 
                 ? 'bg-accent-intel/10 border-accent-intel/30 text-accent-intel' 
                 : 'bg-surface-accent/30 border-border-subtle text-text-subtle'
             }`}
             title={settings.aiChainOfThought ? "Chain of Thought Enabled" : "Chain of Thought Disabled"}
+            aria-label="Toggle Chain of Thought"
           >
             <BrainCircuit className={`w-3.5 h-3.5 ${settings.aiChainOfThought ? 'animate-pulse' : ''}`} />
             <span className="text-[10px] font-bold uppercase tracking-wider hidden sm:inline">CoT</span>
@@ -238,12 +238,12 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
         <div className="max-w-4xl mx-auto p-4 space-y-6 pb-12">
           {messages.length === 0 && (
           <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-4">
-            <div className="w-16 h-16 bg-[#252526] rounded-2xl flex items-center justify-center border border-[#3c3c3c] shadow-xl">
-              <Sparkles className="w-8 h-8 text-[#007acc]" />
+            <div className="w-16 h-16 bg-surface-card rounded-2xl flex items-center justify-center border border-border-subtle shadow-xl">
+              <Sparkles className="w-8 h-8 text-accent-intel" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-white font-bold text-lg">Welcome to GIDE AI</h3>
-              <p className="text-xs text-[#858585] max-w-[240px] leading-relaxed">
+              <h3 className="text-text-primary font-bold text-lg">Welcome to RapidForge AI</h3>
+              <p className="text-xs text-text-subtle max-w-[240px] leading-relaxed">
                 I can help you write code, refactor projects, or explain complex logic. How can I assist you today?
               </p>
             </div>
@@ -266,14 +266,14 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
         ))}
         {isStreaming && (
           <div className="flex gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#252526] border border-[#3c3c3c] flex items-center justify-center text-[#007acc] shrink-0 shadow-sm">
+            <div className="w-8 h-8 rounded-lg bg-surface-card border border-border-subtle flex items-center justify-center text-accent-intel shrink-0 shadow-sm">
               <Loader2 className="w-4 h-4 animate-spin" />
             </div>
-            <div className="bg-[#252526] border border-[#3c3c3c] px-4 py-3 rounded-2xl rounded-tl-none shadow-sm">
+            <div className="bg-surface-card border border-border-subtle px-4 py-3 rounded-2xl rounded-tl-none shadow-sm">
               <div className="flex gap-1">
-                <div className="w-1.5 h-1.5 bg-[#007acc] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                <div className="w-1.5 h-1.5 bg-[#007acc] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                <div className="w-1.5 h-1.5 bg-[#007acc] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                <div className="w-1.5 h-1.5 bg-accent-intel rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                <div className="w-1.5 h-1.5 bg-accent-intel rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                <div className="w-1.5 h-1.5 bg-accent-intel rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
               </div>
             </div>
           </div>
@@ -286,15 +286,16 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
         <div className="max-w-3xl mx-auto mb-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
             {agents.length > 0 && (
-              <div className="flex items-center gap-1.5 px-2 py-1 bg-[#252526] border border-[#3c3c3c] rounded-md transition-all">
-                <span className="text-[9px] font-bold text-[#858585] uppercase tracking-widest">Agent:</span>
+              <div className="flex items-center gap-1.5 px-2 py-1 bg-surface-card border border-border-subtle rounded-md transition-all">
+                <span className="text-[9px] font-bold text-text-subtle uppercase tracking-widest">Agent:</span>
                 <select 
                   value={selectedAgentId}
                   onChange={(e) => setSelectedAgentId(e.target.value)}
-                  className="bg-transparent text-[10px] text-[#cccccc] font-medium focus:outline-none cursor-pointer"
+                  className="bg-transparent text-[10px] text-text-primary font-medium focus:outline-none cursor-pointer"
+                  aria-label="Select Agent"
                 >
                   {agents.map(a => (
-                    <option key={a.id} value={a.id} className="bg-[#252526]">{a.name}</option>
+                    <option key={a.id} value={a.id} className="bg-surface-card">{a.name}</option>
                   ))}
                 </select>
               </div>
@@ -318,7 +319,8 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
                 toast.error('Failed to fetch logs');
               }
             }}
-            className="flex items-center gap-1.5 px-3 py-1 bg-[#007acc]/10 hover:bg-[#007acc]/20 text-[#007acc] border border-[#007acc]/30 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all"
+            className="flex items-center gap-1.5 px-3 py-1 bg-accent-intel/10 hover:bg-accent-intel/20 text-accent-intel border border-accent-intel/30 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus-visible:outline-none"
+            aria-label="Fix Build Error"
           >
             <Zap className="w-3 h-3" />
             Fix Build Error
@@ -339,7 +341,7 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
                 <div key={i} className="flex items-center gap-1.5 px-2 py-1 bg-accent-intel/10 border border-accent-intel/30 rounded-md">
                   <Code2 className="w-3 h-3 text-accent-intel" />
                   <span className="text-[10px] font-medium text-text-primary truncate max-w-[120px]">{s.path.split('/').pop()}</span>
-                  <button onClick={() => removeContextSnippet(s.path)} className="text-text-subtle hover:text-accent-destructive transition-colors">
+                  <button onClick={() => removeContextSnippet(s.path)} className="text-text-subtle hover:text-accent-security transition-colors focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus-visible:outline-none rounded" aria-label={`Remove ${s.path}`}>
                     <X size={10} />
                   </button>
                 </div>
@@ -347,7 +349,7 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
             </div>
           )}
 
-          <div className="relative flex items-end bg-surface-card border border-border-subtle rounded-2xl focus-within:border-accent-primary focus-within:ring-1 focus-within:ring-accent-primary/20 transition-all shadow-lg">
+          <div className="relative flex items-end bg-surface-card border border-border-subtle rounded-2xl focus-within:border-accent-intel focus-within:ring-1 focus-within:ring-accent-intel/20 transition-all shadow-lg">
             <textarea
               value={input}
               onChange={(e) => {
@@ -360,10 +362,11 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
                 }
               }}
               onKeyDown={handleKeyDown}
-              placeholder="Ask GIDE to build something..."
+              placeholder="Ask RapidForge to build something..."
               className="w-full bg-transparent px-4 py-3 pr-12 text-sm text-text-primary placeholder-text-subtle focus:outline-none resize-none min-h-[44px] max-h-[200px] custom-scrollbar"
               rows={1}
               disabled={isStreaming}
+              aria-label="Chat Input"
             />
 
             <AnimatePresence>
@@ -387,7 +390,8 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
                           setShowContextSelector(false);
                           toast.success(`Context added: ${path}`);
                         }}
-                        className="w-full text-left px-2 py-2 hover:bg-surface-accent rounded-lg text-xs text-text-primary truncate transition-colors flex items-center gap-2"
+                        className="w-full text-left px-2 py-2 hover:bg-surface-accent rounded-lg text-xs text-text-primary truncate transition-colors flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus-visible:outline-none"
+                        aria-label={`Add context from ${path}`}
                       >
                         <Code2 className="w-3.5 h-3.5 text-accent-intel" />
                         <span className="truncate">{path}</span>
@@ -400,11 +404,12 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
             <button
               type="submit"
               disabled={!input.trim() || isStreaming}
-              className={`absolute right-2 bottom-2 p-2 rounded-xl transition-all ${
+              className={`absolute right-2 bottom-2 p-2 rounded-xl transition-all focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus-visible:outline-none ${
                 input.trim() && !isStreaming 
-                  ? 'bg-[#007acc] text-white hover:bg-[#0062a3]' 
-                  : 'text-[#858585] cursor-not-allowed'
+                  ? 'bg-accent-intel text-white hover:bg-accent-intel/90'
+                  : 'text-text-subtle cursor-not-allowed'
               }`}
+              aria-label="Send Message"
             >
               {isStreaming ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
             </button>
@@ -415,7 +420,7 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
             Enter to send
           </p>
           <div className="flex items-center gap-1 text-[9px] text-text-subtle font-bold uppercase tracking-widest">
-            <Zap className="w-2.5 h-2.5 text-accent-security" />
+            <Zap className="w-2.5 h-2.5 text-accent-ops" />
             <span>AI Powered</span>
           </div>
         </div>
