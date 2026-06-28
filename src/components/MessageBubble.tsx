@@ -121,20 +121,20 @@ const ReviewButtons = ({ content, onReviewChange }: any) => (
 );
 
 const ProceedPrompt = ({ onSendMessage, isStreaming }: any) => (
-  <div className="mt-5 p-4 bg-[#1e1e1e] border border-[#3c3c3c] rounded-xl shadow-inner">
-    <p className="text-xs text-[#d4d4d4] mb-3 font-bold uppercase tracking-widest opacity-70">How would you like to proceed?</p>
+  <div className="mt-5 p-4 bg-surface-base border border-border-subtle rounded-xl shadow-inner">
+    <p className="text-xs text-text-primary mb-3 font-bold uppercase tracking-widest opacity-70">How would you like to proceed?</p>
     <div className="flex flex-wrap gap-2">
       <button
         disabled={isStreaming}
         onClick={() => onSendMessage('y')}
-        className="flex-1 sm:flex-none px-4 py-2 bg-[#007acc] text-white rounded-lg hover:bg-[#005f9e] transition-all text-xs font-bold shadow-lg shadow-[#007acc]/20 disabled:opacity-50"
+        className="flex-1 sm:flex-none px-4 py-2 bg-accent-intel text-white rounded-lg hover:bg-accent-intel/90 transition-all text-xs font-bold shadow-lg shadow-accent-intel/20 focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus:outline-none disabled:opacity-50"
       >
         Yes, proceed
       </button>
       <button
         disabled={isStreaming}
         onClick={() => onSendMessage('n')}
-        className="flex-1 sm:flex-none px-4 py-2 bg-transparent text-[#d4d4d4] border border-[#4d4d4d] rounded-lg hover:bg-[#3c3c3c] transition-all text-xs font-bold disabled:opacity-50"
+        className="flex-1 sm:flex-none px-4 py-2 bg-transparent text-text-primary border border-border-subtle rounded-lg hover:bg-surface-accent transition-all text-xs font-bold focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus:outline-none disabled:opacity-50"
       >
         No, cancel
       </button>
@@ -169,8 +169,8 @@ export const MessageBubble = ({
     >
       <div className={`w-8 h-8 rounded-lg shrink-0 flex items-center justify-center border shadow-sm ${
         isUser 
-          ? 'bg-[#007acc] border-[#007acc]/50 text-white' 
-          : 'bg-[#252526] border-[#3c3c3c] text-[#007acc]'
+          ? 'bg-accent-intel border-accent-intel/50 text-white'
+          : 'bg-surface-card border-border-subtle text-accent-intel'
       }`}>
         {isUser ? (
           settings.userAvatar ? (
@@ -192,8 +192,8 @@ export const MessageBubble = ({
         {/* Main Message Bubble */}
         <div className={`px-4 py-3 rounded-2xl text-sm leading-relaxed relative group break-words max-w-full overflow-hidden shadow-sm ${
           isUser 
-            ? 'bg-[#007acc] text-white border border-[#007acc]/50 rounded-tr-none' 
-            : 'bg-[#252526] text-[#cccccc] border border-[#3c3c3c] rounded-tl-none'
+            ? 'bg-accent-intel text-white border border-accent-intel/50 rounded-tr-none'
+            : 'bg-surface-card text-text-primary border border-border-subtle rounded-tl-none'
         }`}>
           {renderMarkdown(contentToRender)}
 
@@ -211,8 +211,8 @@ export const MessageBubble = ({
         
         {/* User identification and copy */}
         <div className="flex items-center gap-3 px-1">
-          <span className="text-[9px] text-[#858585] font-bold uppercase tracking-widest opacity-60">
-            {isUser ? (settings.userName || 'You') : 'GIDE AI'}
+          <span className="text-[9px] text-text-subtle font-bold uppercase tracking-widest opacity-60">
+            {isUser ? (settings.userName || 'You') : 'RapidForge AI'}
           </span>
         </div>
       </div>
