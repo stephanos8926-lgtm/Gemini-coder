@@ -220,9 +220,18 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
                 exit={{ opacity: 0, scale: 0.95, backgroundColor: 'rgba(248, 113, 113, 0.2)' }}
                 transition={{ duration: 0.5 }}
                 key={`file-${fullPath}`}
-                className={`flex items-center justify-between group cursor-pointer hover:bg-[#2a2d2e] py-1 px-2 ${selectedFile === fullPath ? 'bg-[#37373d] text-white' : 'text-[#cccccc]'}`}
+                role="button"
+                tabIndex={0}
+                aria-label={`Open file ${key}`}
+                className={`flex items-center justify-between group cursor-pointer hover:bg-surface-hover py-1 px-2 focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus:outline-none rounded-sm transition-colors ${selectedFile === fullPath ? 'bg-surface-accent text-text-primary' : 'text-text-subtle hover:text-text-primary'}`}
                 style={{ paddingLeft: `${depth * 12 + 8}px` }}
                 onClick={() => onSelect(fullPath)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelect(fullPath);
+                  }
+                }}
                 onContextMenu={(e) => handleContextMenu(e, fullPath, true)}
               >
                 <div className="flex items-center gap-2 truncate flex-1">
@@ -267,12 +276,22 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
             return (
               <motion.div layout key={`folder-${fullPath}`} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, scale: 0.95 }}>
                 <div
-                  className="flex items-center gap-2 cursor-pointer hover:bg-[#2a2d2e] py-1 px-2 text-[#cccccc]"
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isExpanded}
+                  aria-label={`${isExpanded ? 'Collapse' : 'Expand'} folder ${key}`}
+                  className="flex items-center gap-2 cursor-pointer hover:bg-surface-hover py-1 px-2 text-text-subtle hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus:outline-none rounded-sm transition-colors"
                   style={{ paddingLeft: `${depth * 12 + 8}px` }}
                   onClick={() => toggleFolder(fullPath)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleFolder(fullPath);
+                    }
+                  }}
                   onContextMenu={(e) => handleContextMenu(e, fullPath, false)}
                 >
-                  {isExpanded ? <FolderOpen className="w-4 h-4 text-blue-300" /> : <Folder className="w-4 h-4 text-blue-300" />}
+                  {isExpanded ? <FolderOpen className="w-4 h-4 text-accent-ops/70" /> : <Folder className="w-4 h-4 text-accent-ops/70" />}
                   <span className="text-sm">{key}</span>
                 </div>
                 <AnimatePresence initial={false}>
@@ -297,10 +316,10 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#252526] border-l border-[#3c3c3c] relative">
-      <div className="flex flex-col border-b border-[#3c3c3c]">
+    <div className="flex flex-col h-full bg-surface-card border-l border-border-subtle relative">
+      <div className="flex flex-col border-b border-border-subtle">
         <div className="flex items-center justify-between px-4 py-2">
-          <span className="text-xs font-semibold text-[#cccccc] uppercase tracking-wider">Explorer</span>
+          <span className="text-xs font-semibold text-text-subtle uppercase tracking-wider">Explorer</span>
           <div className="flex items-center gap-1">
             <button
               onClick={onImportZip}
@@ -312,10 +331,21 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
             {onCreateFile && (
               <button
                 onClick={() => handleCreateFile('/')}
-                className="p-1 text-[#cccccc] hover:text-white hover:bg-[#3c3c3c] rounded transition-colors"
+                aria-label="New File"
+                className="p-1 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded transition-colors focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus:outline-none"
                 title="New File"
               >
                 <FilePlus className="w-4 h-4" />
+              </button>
+            )}
+            {onCreateFolder && (
+              <button
+                onClick={() => handleCreateFolder('/')}
+                aria-label="New Folder"
+                className="p-1 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded transition-colors focus-visible:ring-2 focus-visible:ring-accent-intel/50 focus:outline-none"
+                title="New Folder"
+              >
+                <FolderPlus className="w-4 h-4" />
               </button>
             )}
             <button
@@ -331,13 +361,13 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
         {/* Search Input */}
         <div className="px-3 pb-2">
           <div className="relative group">
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#858585] group-focus-within:text-[#007acc] transition-colors" />
+            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-text-subtle group-focus-within:text-accent-intel transition-colors" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search files..."
-              className="w-full bg-[#1e1e1e] border border-[#3c3c3c] rounded-md pl-8 pr-8 py-1 text-xs text-[#d4d4d4] focus:outline-none focus:border-[#007acc] transition-all"
+              className="w-full bg-surface-base border border-border-subtle rounded-md pl-8 pr-8 py-1 text-xs text-text-primary focus:outline-none focus:border-accent-intel transition-all focus:ring-1 focus:ring-accent-intel/20"
             />
             {searchQuery && (
               <button
