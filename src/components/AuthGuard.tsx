@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { LogIn, Loader2, X, Plus, FolderOpen, Github } from 'lucide-react';
+import { RW_APP_NAME } from '../constants/app';
 
 interface AuthGuardProps {
   user: any;
@@ -18,17 +19,17 @@ interface AuthGuardProps {
 }
 
 const SignInView = ({ onSignInGithub, onSignInGoogle }: any) => (
-  <div className="absolute inset-0 z-[100] flex items-center justify-center bg-[#1e1e1e]/90 backdrop-blur-md">
+  <div className="absolute inset-0 z-[100] flex items-center justify-center bg-surface-base/90 backdrop-blur-md">
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-[#252526] border border-[#3c3c3c] rounded-xl p-8 max-w-md w-full shadow-2xl text-center"
+      className="bg-surface-card border border-border-subtle rounded-xl p-8 max-w-md w-full shadow-2xl text-center"
     >
-      <div className="w-16 h-16 bg-[#007acc]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-        <LogIn className="w-8 h-8 text-[#007acc]" />
+      <div className="w-16 h-16 bg-accent-intel/10 rounded-full flex items-center justify-center mx-auto mb-6">
+        <LogIn className="w-8 h-8 text-accent-intel" />
       </div>
-      <h2 className="text-2xl font-bold text-white mb-2">Welcome to GIDE</h2>
-      <p className="text-[#858585] mb-8">Please sign in to access your secure development workspaces.</p>
+      <h2 className="text-2xl font-bold text-text-primary mb-2">Welcome to {RW_APP_NAME}</h2>
+      <p className="text-text-subtle mb-8">Please sign in to access your secure development workspaces.</p>
       <div className="flex flex-col gap-4">
         <button 
           onClick={onSignInGithub}
