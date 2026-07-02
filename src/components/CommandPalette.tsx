@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Search, File, FolderOpen, Settings, Sparkles, X, Command } from 'lucide-react';
+import { RW_APP_NAME, RW_APP_VERSION } from '../constants/app';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface CommandItem {
@@ -200,7 +201,7 @@ export function CommandPalette({
             <span className="flex items-center gap-1"><span className="px-1 bg-surface-accent rounded">Enter</span> to select</span>
             <span className="flex items-center gap-1"><span className="px-1 bg-surface-accent rounded">Esc</span> to close</span>
           </div>
-          <div className="font-mono">GIDE v1.0</div>
+          <div className="font-mono">{RW_APP_NAME} v{RW_APP_VERSION}</div>
         </div>
       </motion.div>
     </div>

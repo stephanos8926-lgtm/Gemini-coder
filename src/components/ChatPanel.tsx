@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageBubble } from './MessageBubble';
+import { RW_APP_NAME } from '../constants/app';
 import { Send, Loader2, Sparkles, User, Copy, Check, BrainCircuit, Zap, Terminal, Activity, Code2, CheckCircle2, AlertCircle, ChevronRight, Plus, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Message } from '../lib/gemini';
@@ -242,7 +243,7 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
               <Sparkles className="w-8 h-8 text-[#007acc]" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-white font-bold text-lg">Welcome to GIDE AI</h3>
+              <h3 className="text-white font-bold text-lg">Welcome to {RW_APP_NAME} AI</h3>
               <p className="text-xs text-[#858585] max-w-[240px] leading-relaxed">
                 I can help you write code, refactor projects, or explain complex logic. How can I assist you today?
               </p>
@@ -360,8 +361,8 @@ export function ChatPanel({ messages, onSendMessage, onNewChat, onReviewChange, 
                 }
               }}
               onKeyDown={handleKeyDown}
-              placeholder="Ask GIDE to build something..."
-              className="w-full bg-transparent px-4 py-3 pr-12 text-sm text-text-primary placeholder-text-subtle focus:outline-none resize-none min-h-[44px] max-h-[200px] custom-scrollbar"
+              placeholder={`Ask ${RW_APP_NAME} to build something...`}
+              className="w-full bg-transparent text-sm text-white placeholder-text-subtle resize-none focus:outline-none min-h-[44px] max-h-48 py-3 custom-scrollbar"
               rows={1}
               disabled={isStreaming}
             />
