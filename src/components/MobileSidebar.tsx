@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Download, Upload, FilePlus, Settings, Key, Search, FolderOpen, Plus, ChevronDown, ChevronRight, GitBranch, Terminal, Zap, CheckCircle2, Bug } from 'lucide-react';
+import { RW_APP_NAME } from '../constants/app';
 import { FileTree } from './FileTree';
 import { FileStore } from '../lib/fileStore';
 
@@ -58,8 +59,8 @@ export function MobileSidebar({
       {/* Header */}
       <div className="flex items-center justify-between bg-[#252526] border-b border-[#3c3c3c] px-4 py-3">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-lg text-[#007acc]">&gt;_</span>
-          <span className="font-bold text-lg text-[#e5e5e5]">GIDE</span>
+              <Terminal className="w-5 h-5 text-accent-intel" />
+              <span className="font-bold text-lg text-text-primary">{RW_APP_NAME}</span>
         </div>
         <button onClick={onClose} className="p-1 hover:bg-[#3c3c3c] rounded">
           <X className="w-5 h-5 text-[#858585]" />

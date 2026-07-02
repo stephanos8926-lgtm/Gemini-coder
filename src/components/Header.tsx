@@ -72,6 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onToggleLeftSidebar}
           id="toggle-left-sidebar-btn"
+          aria-pressed={isLeftSidebarOpen}
           className={`hidden sm:flex p-2 rounded-md transition-all ${isLeftSidebarOpen ? 'text-accent-intel bg-surface-base' : 'text-text-subtle hover:text-white'}`}
           title="Toggle Side Bar (Ctrl+B)"
         >
@@ -123,6 +124,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onSaveAll}
             id="header-save-all-btn"
+            aria-label="Save All"
             className="p-2 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded-md transition-all"
             title="Save All"
           >
@@ -132,6 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onShowCommandPalette}
             id="header-command-palette-btn"
+            aria-label="Command Palette"
             className="p-2 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded-md transition-all"
             title="Command Palette (Ctrl+K)"
           >
@@ -141,6 +144,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onShowGitPanel}
             id="header-git-btn"
+            aria-label="Git Operations"
             className="p-2 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded-md transition-all"
             title="Git Operations"
           >
@@ -150,6 +154,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onShowSettingsModal}
             id="header-settings-btn"
+            aria-label="Settings"
             className="p-2 text-text-subtle hover:text-text-primary hover:bg-surface-accent rounded-md transition-all"
             title="Settings"
           >
@@ -159,6 +164,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={onToggleRightSidebar}
             id="toggle-right-sidebar-btn"
+            aria-pressed={isRightSidebarOpen}
             className={`hidden sm:flex p-2 rounded-md transition-all ${isRightSidebarOpen ? 'text-accent-intel bg-surface-base' : 'text-text-subtle hover:text-white'}`}
             title="Toggle AI Assistant"
           >
