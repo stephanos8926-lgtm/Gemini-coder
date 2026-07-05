@@ -16,9 +16,18 @@ export const TabBar: React.FC = () => {
         return (
           <div
             key={path}
-            className={`group flex items-center min-w-[140px] max-w-[240px] border-r border-border-subtle px-4 cursor-pointer text-[13px] relative transition-all duration-200
+            role="button"
+            tabIndex={0}
+            className={`group flex items-center min-w-[140px] max-w-[240px] border-r border-border-subtle px-4 cursor-pointer text-[13px] relative transition-all duration-200 focus-visible:outline-none focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-accent-intel/50
               ${isActive ? 'bg-surface-base text-text-primary after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-accent-primary' : 'bg-surface-card text-text-subtle hover:bg-surface-hover'}`}
             onClick={() => setActiveFile(path)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setActiveFile(path);
+              }
+            }}
+            aria-selected={isActive}
           >
             <span className="truncate flex-grow py-2.5 font-medium">{fileName}</span>
             <button
@@ -26,7 +35,8 @@ export const TabBar: React.FC = () => {
                 e.stopPropagation();
                 closeFile(path);
               }}
-              className="ml-2 opacity-0 group-hover:opacity-100 hover:bg-surface-hover rounded-md p-1 transition-opacity"
+              className="ml-2 opacity-0 group-hover:opacity-100 hover:bg-surface-hover rounded-md p-1 transition-opacity focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-intel/50"
+              aria-label={`Close ${fileName}`}
             >
               <X size={14} />
             </button>

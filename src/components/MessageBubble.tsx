@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, User, Activity, BrainCircuit, ChevronRight, CheckCircle2, AlertCircle } from 'lucide-react';
+import { RW_APP_NAME } from '../constants/app';
 
 const ToolCallRenderer = ({ functionCalls }: { functionCalls: { name: string; args: any }[] }) => {
   const [expanded, setExpanded] = useState<number | null>(null);
@@ -212,7 +213,7 @@ export const MessageBubble = ({
         {/* User identification and copy */}
         <div className="flex items-center gap-3 px-1">
           <span className="text-[9px] text-[#858585] font-bold uppercase tracking-widest opacity-60">
-            {isUser ? (settings.userName || 'You') : 'GIDE AI'}
+            {isUser ? (settings.userName || 'You') : `${RW_APP_NAME} Assistant`}
           </span>
         </div>
       </div>

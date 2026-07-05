@@ -25,7 +25,9 @@ export const StatusBar: React.FC<StatusBarProps> = ({ isTerminalVisible, onToggl
       <div className="flex items-center gap-4">
         <button 
           onClick={onToggleTerminal}
-          className={`flex items-center gap-1.5 transition-colors ${isTerminalVisible ? 'text-white' : 'text-white/70 hover:text-white'}`}
+          className={`flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/50 rounded px-1 -mx-1 ${isTerminalVisible ? 'text-white' : 'text-white/70 hover:text-white'}`}
+          aria-label="Toggle Terminal"
+          aria-pressed={isTerminalVisible}
         >
           <Terminal className="w-3 h-3" />
           <span>Terminal: {isTerminalVisible ? 'Active' : 'Hidden'}</span>
