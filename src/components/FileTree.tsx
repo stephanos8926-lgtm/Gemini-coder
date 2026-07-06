@@ -331,18 +331,20 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
         {/* Search Input */}
         <div className="px-3 pb-2">
           <div className="relative group">
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#858585] group-focus-within:text-[#007acc] transition-colors" />
+            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#858585] group-focus-within:text-[#007acc] transition-colors" aria-hidden="true" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search files..."
-              className="w-full bg-[#1e1e1e] border border-[#3c3c3c] rounded-md pl-8 pr-8 py-1 text-xs text-[#d4d4d4] focus:outline-none focus:border-[#007acc] transition-all"
+              aria-label="Search files"
+              className="w-full bg-[#1e1e1e] border border-[#3c3c3c] rounded-md pl-8 pr-8 py-1 text-xs text-[#d4d4d4] focus:outline-none focus:border-[#007acc] focus-visible:ring-2 focus-visible:ring-accent-intel/50 transition-all"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 hover:bg-[#3c3c3c] rounded text-[#858585] hover:text-white transition-colors"
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 hover:bg-[#3c3c3c] rounded text-[#858585] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-intel/50 transition-colors"
               >
                 <X className="w-3 h-3" />
               </button>
@@ -362,6 +364,17 @@ export function FileTree({ files, selectedFile, workspaceName, onSelect, onDownl
             <div className="text-xs text-[#858585] italic">
               No files in this workspace.<br/>
               Create a file to get started.
+            </div>
+          </div>
+        ) : searchQuery && !Object.keys(files).some(path => {
+            const fileName = path.split('/').pop() || '';
+            const fileData = files[path];
+            return matchesSearch(fileName, path, !fileData.isDir, fileData.isDir ? {} : { _isFile: true, path });
+          }) ? (
+          <div className="flex flex-col items-center justify-center h-full px-4 text-center space-y-3 opacity-50">
+            <Search className="w-8 h-8 text-[#858585]" />
+            <div className="text-xs text-[#858585] italic">
+              No results found for "{searchQuery}"
             </div>
           </div>
         ) : (
